@@ -157,3 +157,30 @@ Flow: model **Omni**, 8 seconds, 16:9. Attach the black render (`web/public/rend
 The prompt asks for 1.25 turns, so the clip always passes a full 360. `npm run turntable -- video.mp4` then finds the exact point where the bracelet matches the first frame again, trims there, and warns if it sees a cut or fade.
 
 See the chat on 2026-12-09 for the full prompt text (also pasted below).
+
+```
+REFERENCE LOCK
+Use the attached image as the single source of truth for the product and as the exact first frame of the video. The bracelet in every frame must be the exact same object as in the reference image: same shape, same proportions, same thickness, same material, same color, same LED position and size. Do not redesign, simplify, stylize, add or remove anything. When the rotation reveals sides that are not visible in the reference image, continue the exact same geometry and material smoothly and logically; do not invent new parts, seams, buttons, logos, text, clasps, screens or textures.
+
+THE PRODUCT (describe exactly this, nothing else)
+A minimalist wearable AI bracelet. One single continuous closed loop of matte black silicone, standing upright on its edge, slightly oval. The band is a smooth rounded strip about 8 mm wide with fully rounded soft edges, no sharp corners anywhere. On one side of the loop the band gradually swells thicker and slightly wider, a smooth organic bulge that blends seamlessly into the thin part of the band over about one third of the loop, with no visible join or seam. In the middle of that thicker section, on the outer surface, sits one small round LED about 3 mm across, perfectly flush with the silicone, glowing a soft steady mint-teal with a small gentle halo on the surface around it. The rest of the outer surface is completely plain.
+The inner surface of the band is smooth, plain matte black silicone. Only on the inner side of the thicker section, directly behind the LED, there is a small flush rounded-rectangle sensor window in slightly glossy dark grey, containing two tiny glowing green LEDs with a small dark sensor square between them, and just below it two small round gold metal contacts. Nothing else anywhere on the bracelet.
+Material: smooth-touch matte silicone with a very fine soft velvet texture, deep charcoal black (not pure black), soft wide specular highlights rolling along the curved edges, no gloss, no plastic shine, no dust, no scratches, no seams, no mold lines, no printed text.
+
+MOTION (one continuous shot, more than one full turn)
+One single unbroken shot from the first frame to the last. No cuts, no edits, no transitions, no fades, no cross-dissolves, no jump back to the start, no second angle, no close-up inserts, no freeze at the end.
+The bracelet spins in place on an invisible turntable around its vertical axis, clockwise, at a perfectly constant speed for the entire 8 seconds, completing one and a quarter full turns (450 degrees) in total. It passes through the starting position once around the 6.4 second mark and simply keeps turning at the same speed until the last frame. No acceleration at the start, no slowing down, no stopping, no reversing direction.
+The camera is completely locked off at the height of the center of the bracelet: no camera movement of any kind, no zoom in, no zoom out, no dolly, no pan, no tilt, no shake. The bracelet stays perfectly centered and exactly the same size in frame from start to finish.
+
+PRODUCT BEHAVIOR
+The bracelet only rotates; it does not wobble, bounce, float, lean, bend, deform, morph or change shape at any angle. Its proportions are identical in every frame. The LED stays the same steady soft mint-teal glow for the whole clip: no blinking, no color change, no pulsing.
+
+LIGHTING AND BACKGROUND
+Seamless pure white infinite studio background (#FFFFFF), no horizon line, no visible floor edge, no props, no environment. Soft, even, diffused studio lighting from large softboxes, fixed in place and identical in every frame, so the white background stays clean, bright and evenly lit. A single soft, subtle contact shadow directly under the bracelet that rotates naturally with it. No harsh reflections, no lens flare, no glow on the background.
+
+QUALITY
+Photorealistic premium product render, the quality of a flagship consumer-tech launch video. 85mm lens look, entire bracelet in sharp focus at all times, crisp silicone texture detail, accurate realistic scale, clean and minimal.
+
+DO NOT
+No hands, no people, no wrist, no text, no captions, no logos, no watermarks, no UI, no extra objects, no second bracelet, no duplicated parts, no changes to the design, no cuts, no fades, no zoom, no camera movement, no music, no voiceover.
+```
