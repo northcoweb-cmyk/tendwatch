@@ -3,6 +3,7 @@ import ColorwayShowcase from "@/components/ui/spatial-product-showcase";
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
 import { LedStory } from "@/components/site/led-story";
+import { Spin } from "@/components/site/spin";
 import { Breakdown, FinalCta, Footer, PrivacyStrip, WorksWith } from "@/components/site/sections";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Spin />
         <section id="design" aria-label="Colorways">
           <ColorwayShowcase />
         </section>
