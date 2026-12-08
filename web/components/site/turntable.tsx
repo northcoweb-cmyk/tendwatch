@@ -9,6 +9,10 @@ export type TurntableManifest = {
   height: number;
   pattern: string; // e.g. "/turntable/frame-{n}.webp"
   pad: number;
+  /** false when the clip is less than a full turn: stop at the ends instead of wrapping */
+  loop?: boolean;
+  /** how far the clip turns, for screen readers */
+  degrees?: number;
 };
 
 /**
@@ -63,6 +67,9 @@ export const Turntable = memo(function Turntable({
     if (!ctx) return;
 
     const N = manifest.count;
+    const loop = manifest.loop !== false;
+    const degrees = manifest.degrees ?? 360;
+    let idleDir = 1; // ping-pong direction when the clip does not loop
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let pos = 0; // fractional frame index
     let velocity = 0; // frames per ms
@@ -88,13 +95,20 @@ export const Turntable = memo(function Turntable({
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.1 });
     io.observe(wrap);
 
+    // Without a loop, keep pos inside the clip and stop any momentum at the ends
+    const clamp = () => {
+      if (loop) return;
+      if (pos < 0) { pos = 0; velocity = 0; }
+      if (pos > N - 1) { pos = N - 1; velocity = 0; }
+    };
+
     const draw = () => {
-      const i = ((Math.round(pos) % N) + N) % N;
+      const i = loop ? ((Math.round(pos) % N) + N) % N : Math.round(pos);
       if (i === drawn) return;
       drawn = i;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(frames.current[i], 0, 0, canvas.width, canvas.height);
-      wrap.setAttribute("aria-valuenow", String(Math.round((i / N) * 360)));
+      wrap.setAttribute("aria-valuenow", String(Math.round((i / (loop ? N : N - 1)) * degrees)));
     };
 
     // Dragging across the full width = one full turn
@@ -109,9 +123,12 @@ export const Turntable = memo(function Turntable({
           pos += velocity * dt;
           velocity *= Math.pow(0.94, dt / 16); // inertia decay
         } else if (!reduced && visible && now - lastInteraction > 2500) {
-          pos += dt * 0.006; // gentle idle spin
+          // gentle idle spin; without a loop it sweeps back and forth
+          pos += dt * 0.006 * idleDir;
+          if (!loop && (pos >= N - 1 || pos <= 0)) idleDir *= -1;
         }
       }
+      clamp();
       draw();
       raf = requestAnimationFrame(tick);
     };
@@ -132,6 +149,7 @@ export const Turntable = memo(function Turntable({
       const dx = e.clientX - lastX;
       const delta = -dx * framesPerPx();
       pos += delta;
+      clamp();
       const dt = Math.max(now - lastT, 1);
       velocity = velocity * 0.6 + (delta / dt) * 0.4;
       lastX = e.clientX;
@@ -147,7 +165,8 @@ export const Turntable = memo(function Turntable({
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       velocity = 0;
-      pos += e.key === "ArrowRight" ? N / 36 : -N / 36; // 10 degrees
+      pos += (e.key === "ArrowRight" ? 1 : -1) * Math.max(1, Math.round((N * 10) / degrees)); // about 10 degrees
+      clamp();
       lastInteraction = performance.now();
       setHintGone(true);
     };
@@ -180,12 +199,24 @@ export const Turntable = memo(function Turntable({
         tabIndex={0}
         aria-label="Rotate the bracelet. Drag or use the arrow keys."
         aria-valuemin={0}
-        aria-valuemax={360}
+        aria-valuemax={manifest.degrees ?? 360}
         aria-valuenow={0}
         className="relative w-full cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ink/20 rounded-[2rem]"
         style={{ aspectRatio: `${manifest.width} / ${manifest.height}` }}
       >
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+        {/* Feather all four edges so the video's backdrop never shows as a box */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 h-full w-full"
+          style={{
+            maskImage:
+              "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent)",
+            maskComposite: "intersect",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent)",
+            WebkitMaskComposite: "source-in",
+          }}
+        />
 
         {!ready ? (
           <div className="absolute inset-0 grid place-items-center">

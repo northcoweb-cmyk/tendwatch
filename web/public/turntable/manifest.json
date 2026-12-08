@@ -1,0 +1,9 @@
+{
+  "count": 72,
+  "width": 800,
+  "height": 720,
+  "pattern": "/turntable/frame-{n}.webp",
+  "pad": 3,
+  "loop": false,
+  "degrees": 250
+}
