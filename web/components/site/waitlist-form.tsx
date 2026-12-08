@@ -1,36 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRightIcon, CheckIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
+import { Magnetic } from "@/components/site/magnetic";
 
 type Status = "idle" | "loading" | "done" | "error";
 
-export function WaitlistForm({
-  className,
-  id = "waitlist",
-}: {
-  className?: string;
-  id?: string;
-}) {
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const spring = { type: "spring" as const, stiffness: 100, damping: 20 };
+
+export function WaitlistForm({ className, id = "waitlist" }: { className?: string; id?: string }) {
   const [status, setStatus] = useState<Status>("idle");
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
   const [expanded, setExpanded] = useState(false);
+  const [platform, setPlatform] = useState<"iphone" | "android">("iphone");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    setStatus("loading");
-    setMessage("");
+    const email = String(data.get("email") || "").trim();
 
+    if (!EMAIL_RE.test(email)) {
+      setStatus("error");
+      setError("Enter a valid email, like name@domain.com.");
+      return;
+    }
+
+    setStatus("loading");
+    setError("");
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: data.get("email"),
-          platform: data.get("platform"),
+          email,
+          platform,
           useCase: data.get("useCase"),
           company: data.get("company"), // honeypot
         }),
@@ -38,106 +45,156 @@ export function WaitlistForm({
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error || "Something went wrong. Try again.");
       setStatus("done");
-      setMessage("You're on the list. We'll be in touch.");
       form.reset();
     } catch (err) {
       setStatus("error");
-      setMessage(err instanceof Error ? err.message : "Something went wrong. Try again.");
+      setError(err instanceof Error ? err.message : "Something went wrong. Try again.");
     }
   }
 
-  if (status === "done") {
-    return (
-      <div className={cn("flex items-center justify-center gap-3", className)} role="status">
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white">
-          <Check size={16} />
-        </span>
-        <p className="text-[15px]">{message}</p>
-      </div>
-    );
-  }
-
   return (
-    <form id={id} onSubmit={onSubmit} className={cn("relative w-full max-w-md", className)} noValidate>
-      <div className="flex items-center gap-2 rounded-full border border-hairline bg-white p-1.5 pl-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors focus-within:border-ink/40">
-        <label htmlFor={`${id}-email`} className="sr-only">
-          Email
-        </label>
-        <input
-          id={`${id}-email`}
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder="Your email"
-          onFocus={() => setExpanded(true)}
-          className="min-w-0 flex-1 bg-transparent text-[15px] text-ink placeholder:text-muted outline-none"
-        />
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-all hover:bg-black active:scale-[0.98] disabled:opacity-70"
-        >
-          {status === "loading" ? (
-            <Loader2 size={16} className="animate-spin" />
-          ) : (
-            <>
-              Join the waitlist
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-            </>
-          )}
-        </button>
-      </div>
+    <div className={cn("w-full max-w-md", className)}>
+      <AnimatePresence mode="wait" initial={false}>
+        {status === "done" ? (
+          <motion.div
+            key="done"
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={spring}
+            className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4"
+            role="status"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
+              <CheckIcon size={18} weight="bold" />
+            </span>
+            <div>
+              <p className="text-[15px] font-medium">You&apos;re on the list.</p>
+              <p className="text-[13px] text-muted">We&apos;ll email you when early access opens.</p>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.form
+            key="form"
+            id={id}
+            onSubmit={onSubmit}
+            noValidate
+            exit={{ opacity: 0, y: -8 }}
+            className="relative grid grid-cols-[minmax(0,1fr)] gap-2"
+          >
+            <label htmlFor={`${id}-email`} className="text-[13px] font-medium text-ink">
+              Email
+            </label>
+            <div className="flex gap-2">
+              <input
+                id={`${id}-email`}
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@domain.com"
+                aria-invalid={status === "error"}
+                aria-describedby={`${id}-help`}
+                onFocus={() => setExpanded(true)}
+                onChange={() => status === "error" && setStatus("idle")}
+                className={cn(
+                  "h-12 min-w-0 flex-1 rounded-full border bg-white px-5 text-[15px] text-ink outline-none transition-colors placeholder:text-zinc-400",
+                  status === "error" ? "border-red-400 focus:border-red-500" : "border-zinc-300 focus:border-ink",
+                )}
+              />
+              <Magnetic strength={0.18}>
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="group relative inline-flex h-12 shrink-0 items-center gap-1.5 overflow-hidden rounded-full bg-ink px-5 text-[14px] font-medium text-white transition-transform duration-200 active:scale-[0.98] disabled:cursor-wait"
+                >
+                  {status === "loading" ? (
+                    <>
+                      <span className="relative z-10">Joining</span>
+                      <span className="absolute inset-0 -translate-x-full animate-[shimmer_1.2s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                    </>
+                  ) : (
+                    <>
+                      Join
+                      <ArrowRightIcon size={15} weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+                    </>
+                  )}
+                </button>
+              </Magnetic>
+            </div>
 
-      {/* Honeypot */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Company
-          <input name="company" type="text" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+            {status === "error" ? (
+              <p className="flex items-center gap-1.5 text-[13px] text-red-600" role="alert">
+                <WarningCircleIcon size={15} weight="bold" />
+                {error}
+              </p>
+            ) : (
+              <p id={`${id}-help`} className="text-[13px] text-muted">
+                Early access will be limited. No payment, no spam.
+              </p>
+            )}
 
-      <div
-        className={cn(
-          "grid transition-all duration-500 ease-out",
-          expanded ? "mt-2.5 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            {/* Honeypot */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <label>
+                Company
+                <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
+            <AnimatePresence initial={false}>
+              {expanded ? (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={spring}
+                  className="overflow-hidden"
+                >
+                  <div className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-3 sm:grid-cols-[auto_minmax(0,1fr)]">
+                    <fieldset className="grid gap-2">
+                      <legend className="mb-2 text-[13px] font-medium text-ink">Phone</legend>
+                      <div className="inline-flex rounded-full border border-zinc-300 p-1">
+                        {(["iphone", "android"] as const).map((p) => (
+                          <button
+                            key={p}
+                            type="button"
+                            onClick={() => setPlatform(p)}
+                            aria-pressed={platform === p}
+                            className="relative rounded-full px-4 py-1.5 text-[13px]"
+                          >
+                            {platform === p ? (
+                              <motion.span
+                                layoutId={`${id}-platform`}
+                                className="absolute inset-0 rounded-full bg-tile"
+                                transition={spring}
+                              />
+                            ) : null}
+                            <span className={cn("relative", platform === p ? "text-ink" : "text-muted")}>
+                              {p === "iphone" ? "iPhone" : "Android"}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <div className="grid gap-2">
+                      <label htmlFor={`${id}-usecase`} className="text-[13px] font-medium text-ink">
+                        What would you use it for? <span className="font-normal text-muted">Optional</span>
+                      </label>
+                      <input
+                        id={`${id}-usecase`}
+                        name="useCase"
+                        type="text"
+                        maxLength={280}
+                        placeholder="Work agents, travel, sleep..."
+                        className="h-10 rounded-full border border-zinc-300 bg-white px-4 text-[14px] outline-none placeholder:text-zinc-400 focus:border-ink"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </motion.form>
         )}
-      >
-        <div className="overflow-hidden">
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <label className="sr-only" htmlFor={`${id}-platform`}>
-              Phone
-            </label>
-            <select
-              id={`${id}-platform`}
-              name="platform"
-              defaultValue="iphone"
-              className="rounded-full border border-hairline bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-ink/40"
-            >
-              <option value="iphone">iPhone</option>
-              <option value="android">Android</option>
-            </select>
-            <label className="sr-only" htmlFor={`${id}-usecase`}>
-              What would you use it for? (optional)
-            </label>
-            <input
-              id={`${id}-usecase`}
-              name="useCase"
-              type="text"
-              maxLength={280}
-              placeholder="What would you use it for? (optional)"
-              className="min-w-0 flex-1 rounded-full border border-hairline bg-white px-4 py-2.5 text-sm text-ink placeholder:text-muted outline-none focus:border-ink/40"
-            />
-          </div>
-        </div>
-      </div>
-
-      <p
-        className={cn("mt-3 text-center text-[12px]", status === "error" ? "text-red-600" : "text-muted")}
-        aria-live="polite"
-      >
-        {message || "Early access will be limited. No payment, no spam."}
-      </p>
-    </form>
+      </AnimatePresence>
+    </div>
   );
 }

@@ -5,66 +5,102 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ProductImage } from "@/components/site/product-image";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const spring = { type: "spring" as const, stiffness: 100, damping: 20 };
+
+const AIS = [
+  { name: "Claude", logo: "/logos/claude.svg" },
+  { name: "ChatGPT", logo: "/logos/chatgpt.svg" },
+  { name: "Grok", logo: "/logos/grok.svg" },
+  { name: "Perplexity", logo: "/logos/perplexity.svg" },
+];
 
 export function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.86]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, -8]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, -10]);
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pt-20 text-center md:pt-28">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease }}
-          className="inline-flex items-center gap-2 text-[13px] font-medium text-muted"
-        >
-          <span className="led-breathe h-1.5 w-1.5 rounded-full bg-[#2fd6a0]" />
-          Coming soon
-        </motion.p>
+      <div className="mx-auto grid min-h-[calc(100dvh-3.5rem)] max-w-7xl grid-cols-1 items-center gap-6 px-6 py-16 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-20">
+        {/* Copy */}
+        <div className="order-2 md:order-1">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={spring}
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-[12px] font-medium text-muted"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative h-2 w-2 rounded-full bg-accent" />
+            </span>
+            Coming soon
+          </motion.p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.08, ease }}
-          className="display mt-5 max-w-6xl text-[clamp(3rem,7.6vw,7.5rem)]"
-        >
-          Your AI finally knows your actual day.
-        </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: 0.06 }}
+            className="display mt-6 max-w-[14ch] text-[2.75rem] tracking-tighter md:text-6xl"
+          >
+            Your AI finally knows your actual day.
+          </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.25, ease }}
-          className="mt-7 max-w-xl text-[19px] leading-relaxed text-muted md:text-[21px]"
-        >
-          A bracelet as thin as a hair tie that connects the AIs you already use to your real day.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: 0.14 }}
+            className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-muted"
+          >
+            A bracelet as thin as a hair tie. It connects the AIs you already use to your real day, and taps your
+            wrist only when something matters.
+          </motion.p>
 
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: 0.22 }}
+            className="mt-10"
+          >
+            <WaitlistForm id="waitlist" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mt-10 flex items-center gap-4 border-t border-zinc-200/70 pt-6"
+          >
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Works with</span>
+            <ul className="flex items-center gap-4">
+              {AIS.map((ai) => (
+                <li key={ai.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ai.logo} alt={ai.name} title={ai.name} className="h-5 w-5 opacity-80" />
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+
+        {/* Product */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.38, ease }}
-          className="mt-10 flex w-full justify-center"
+          initial={{ opacity: 0, scale: 0.94, y: 30 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ ...spring, delay: 0.1 }}
+          className="order-1 flex justify-center md:order-2 md:justify-end"
         >
-          <WaitlistForm id="waitlist" />
+          <motion.div style={{ y, rotate }} className="relative w-[78%] max-w-[560px] md:w-full">
+            <motion.div
+              animate={{ y: [-6, 6, -6] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ProductImage tone="black" priority sizes="(min-width: 768px) 560px, 80vw" />
+            </motion.div>
+          </motion.div>
         </motion.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 80 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.6, delay: 0.3, ease }}
-        className="mx-auto mt-6 flex max-w-6xl flex-col items-center px-6 pb-24"
-      >
-        <motion.div style={{ scale, rotate, y }} className="w-[78%] max-w-[640px]">
-          <ProductImage tone="black" priority sizes="(min-width: 768px) 640px, 80vw" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

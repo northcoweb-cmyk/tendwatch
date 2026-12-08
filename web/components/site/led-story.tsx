@@ -11,19 +11,19 @@ import { ProductImage } from "@/components/site/product-image";
 const MOMENTS = [
   {
     label: "Agent done",
-    color: "#2fd6a0",
+    color: "#3cc49a",
     title: "One soft tap. Green.",
     body: "The booking your agent was working on is ready. Hold to talk: “Confirm it.”",
   },
   {
     label: "Something nearby",
-    color: "#ffad33",
+    color: "#e3a13f",
     title: "Two short taps. Amber.",
     body: "You're back near the office. Your AI saw the delivery email: the package is at the front desk.",
   },
   {
     label: "Life mode",
-    color: "#5b8cff",
+    color: "#6f8fd6",
     title: "Work's over. Blue.",
     body: "Switch to Life and a different AI takes over. Claude for work, Grok for everything after.",
   },
@@ -49,10 +49,10 @@ export function LedStory() {
 
   return (
     <section id="taps" ref={ref} className="relative bg-white" style={{ height: `${MOMENTS.length * 90 + 40}vh` }}>
-      <div className="sticky top-12 flex h-[calc(100svh-3rem)] items-center overflow-hidden">
+      <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] items-center overflow-hidden">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-16">
           <div className="order-2 md:order-1">
-            <p className="text-[17px] font-semibold text-muted">It taps you when it matters.</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">It taps you when it matters</p>
 
             <div className="relative mt-6 min-h-[12rem] md:min-h-[17rem]">
               <AnimatePresence mode="wait">
@@ -63,7 +63,7 @@ export function LedStory() {
                   exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <p className="display text-[clamp(2.4rem,5vw,4.5rem)]">{m.title}</p>
+                  <p className="display text-4xl tracking-tighter md:text-6xl">{m.title}</p>
                   <p className="mt-6 max-w-md text-[19px] leading-relaxed text-muted">{m.body}</p>
                 </motion.div>
               </AnimatePresence>

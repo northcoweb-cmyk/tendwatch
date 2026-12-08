@@ -13,7 +13,14 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
-import { ArrowDownRight, Circle, HeartPulse, Mic, Vibrate, LucideIcon } from 'lucide-react';
+import {
+  ArrowDownRightIcon,
+  CircleIcon,
+  HeartbeatIcon,
+  MicrophoneIcon,
+  VibrateIcon,
+  type Icon,
+} from '@phosphor-icons/react';
 import { ProductImage } from '@/components/site/product-image';
 
 // =========================================
@@ -25,7 +32,7 @@ export type ProductId = 'black' | 'white';
 export interface PlannedFeature {
   label: string;
   detail: string;
-  icon: LucideIcon;
+  icon: Icon;
 }
 
 export interface ProductData {
@@ -38,10 +45,10 @@ export interface ProductData {
 }
 
 const SHARED_FEATURES: PlannedFeature[] = [
-  { label: 'Haptic taps', detail: 'Distinct patterns, felt not heard', icon: Vibrate },
-  { label: 'One LED, no screen', detail: 'Color shows mode and status at a glance', icon: Circle },
-  { label: 'Hold to talk', detail: 'Listens only while you hold it', icon: Mic },
-  { label: 'Heart rate and sleep', detail: 'Context for your AI, not a medical device', icon: HeartPulse },
+  { label: 'Haptic taps', detail: 'Distinct patterns, felt not heard', icon: VibrateIcon },
+  { label: 'One LED, no screen', detail: 'Color shows mode and status at a glance', icon: CircleIcon },
+  { label: 'Hold to talk', detail: 'Listens only while you hold it', icon: MicrophoneIcon },
+  { label: 'Heart rate and sleep', detail: 'Context for your AI, not a medical device', icon: HeartbeatIcon },
 ];
 
 const PRODUCT_DATA: Record<ProductId, ProductData> = {
@@ -164,10 +171,10 @@ const ProductDetails = ({ data, isLeft }: { data: ProductData; isLeft: boolean }
       exit="exit"
       className={`flex flex-col ${alignClass}`}
     >
-      <motion.p variants={ANIMATIONS.item} className="text-[13px] font-semibold text-muted mb-3">
+      <motion.p variants={ANIMATIONS.item} className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-4">
         {data.label}
       </motion.p>
-      <motion.h3 variants={ANIMATIONS.item} className="display text-5xl md:text-6xl mb-5 text-ink">
+      <motion.h3 variants={ANIMATIONS.item} className="display text-4xl md:text-6xl tracking-tighter mb-5 text-ink">
         {data.title}
       </motion.h3>
       <motion.p
@@ -181,7 +188,7 @@ const ProductDetails = ({ data, isLeft }: { data: ProductData; isLeft: boolean }
         {data.features.map((feature) => (
           <div key={feature.label} className={`flex items-center gap-4 px-6 py-4 ${flexDirClass}`}>
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink">
-              <feature.icon size={15} strokeWidth={1.7} />
+              <feature.icon size={16} weight="regular" />
             </span>
             <div className={isLeft ? 'text-left' : 'text-right'}>
               <p className="text-[15px] font-medium text-ink">{feature.label}</p>
@@ -194,9 +201,9 @@ const ProductDetails = ({ data, isLeft }: { data: ProductData; isLeft: boolean }
       <motion.a
         variants={ANIMATIONS.item}
         href="#breakdown"
-        className={`mt-6 inline-flex items-center gap-1.5 text-[15px] text-[#0066cc] hover:underline ${flexDirClass}`}
+        className={`mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-ink underline-offset-4 hover:underline ${flexDirClass}`}
       >
-        See inside <ArrowDownRight size={15} />
+        See inside <ArrowDownRightIcon size={15} weight="bold" />
       </motion.a>
     </motion.div>
   );
@@ -258,7 +265,7 @@ export default function ColorwayShowcase() {
   const isLeft = active === 'black';
 
   return (
-    <div className="relative min-h-[100svh] w-full bg-white text-ink overflow-hidden flex flex-col items-center justify-center py-28">
+    <div className="relative min-h-[100dvh] w-full bg-white text-ink overflow-hidden flex flex-col items-center justify-center py-28">
       <BackgroundGradient isLeft={isLeft} glow={currentData.glow} />
 
       <div className="relative z-10 w-full px-6 pb-24 flex flex-col justify-center max-w-6xl mx-auto">
