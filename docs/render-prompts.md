@@ -1,0 +1,131 @@
+# Render prompts (ChatGPT / GPT Image)
+
+Every render used on the site gets a "Concept render" tag.
+
+## 1. White bracelet — studio white background
+
+```
+Ultra-realistic studio product photograph of a minimalist wearable AI bracelet in matte white silicone, shot on a seamless pure white studio background. The bracelet is a single continuous thin loop, about as thin as a hair tie (roughly 4 mm thick), with one slightly wider, smoothly blended section about 12 mm wide where the electronics sit. Centered on top of that wider section is one small circular LED window, about 4 mm across, flush with the surface, with a frosted translucent lens and a faint soft teal glow. No screen, no clasp, no buttons, no metal parts, no logos, no text.
+
+Material: smooth-touch matte silicone with a very fine soft-velvet micro-texture, subtle subsurface light scattering at the edges, tiny realistic imperfections, no plastic sheen. The bracelet stands upright on its edge at a three-quarter angle so the LED faces the camera, with a soft natural contact shadow beneath it.
+
+Lighting: large diffused softbox key light from upper left, gentle fill from the right, soft rim light separating the white bracelet from the white background, high-key but with enough soft gray shading to show the round form and thickness.
+
+Camera: 100mm macro lens, f/8, sharp focus across the whole bracelet, shallow falloff into the background, 8K detail, commercial product photography in the style of premium consumer tech (clean, minimal, Apple-level studio quality). Photorealistic, true-to-life proportions, no illustration, no CGI look.
+```
+
+## 2. Black bracelet — studio white background
+
+```
+Ultra-realistic studio product photograph of a minimalist wearable AI bracelet in matte black silicone, shot on a seamless pure white studio background. The bracelet is a single continuous thin loop, about as thin as a hair tie (roughly 4 mm thick), with one slightly wider, smoothly blended section about 12 mm wide where the electronics sit. Centered on top of that wider section is one small circular LED window, about 4 mm across, flush with the surface, with a frosted translucent lens and a faint soft teal glow. No screen, no clasp, no buttons, no metal parts, no logos, no text.
+
+Material: smooth-touch matte black silicone with a very fine soft-velvet micro-texture, subtle soft highlights along the curved edges showing the round profile, tiny realistic imperfections, no glossy plastic sheen, no dust. The bracelet stands upright on its edge at a three-quarter angle so the LED faces the camera, with a soft natural contact shadow beneath it.
+
+Lighting: large diffused softbox key light from upper left, gentle fill from the right, thin soft specular highlight along the top edge of the band to define its shape against the white background.
+
+Camera: 100mm macro lens, f/8, sharp focus across the whole bracelet, 8K detail, commercial product photography in the style of premium consumer tech (clean, minimal, Apple-level studio quality). Photorealistic, true-to-life proportions, no illustration, no CGI look.
+```
+
+## Consistency tips
+- Generate the white one first, then attach it and say: "same exact bracelet, angle, lighting and framing, but in matte black silicone."
+- If it looks like a watch or chunky fitness band, add: "NOT a smartwatch, NOT a fitness tracker, extremely thin like a hair tie."
+- Use 1:1 or 4:5. Save finished files to `web/public/renders/bracelet-white.png` and `bracelet-black.png`; the site will use them.
+
+Status (2026-12-09): hero renders done and in the site as `web/public/renders/bracelet-black.webp` / `bracelet-white.webp`. The final look is a smooth band that swells gently on one side, with one flush LED dot — use that as the reference for everything below.
+
+---
+
+# Internal views (transparent PNGs)
+
+For all three: **attach the black bracelet render** to the chat first and start with "Use the attached bracelet as the exact design reference." Ask for **PNG with a transparent background**. Save to `web/public/renders/` with the filenames given; the site picks them up automatically.
+
+Components shown are the *planned* parts list from CLAUDE.md §8E. The site will tag these "Concept render."
+
+## 3. Exploded view → `inside-exploded.png`
+
+```
+Use the attached bracelet as the exact design reference. Create an ultra-realistic exploded-view product render of this wearable AI bracelet, PNG with a fully transparent background, no floor, no shadow plane.
+
+The bracelet is pulled apart into layers floating in a clean vertical stack at a three-quarter angle, evenly spaced, perfectly aligned, like a premium Apple-style engineering hero shot. From top to bottom:
+1. The outer matte black silicone shell, cut open so it reads as a thin hollow skin, with the small circular frosted LED lens window.
+2. A tiny round frosted LED lens, about 4 mm.
+3. A thin flexible printed circuit board (flex PCB) shaped to follow the curve of the band, matte dark green-black with fine gold traces, carrying: a small Bluetooth chip, a tiny RGB LED, a pinhead-size MEMS microphone, a small accelerometer chip and a few micro components.
+4. A thin curved lithium-polymer battery cell, silver foil pouch, shaped to sit inside the wider section of the band.
+5. A small linear vibration motor (haptic actuator), a flat silver capsule.
+6. On the inner side: a small optical heart-rate sensor window with two tiny green LEDs and a photodiode, and two small gold magnetic charging contacts.
+7. The inner silicone layer that touches the skin.
+
+Style: photorealistic studio render, soft diffused lighting from upper left, crisp micro detail on chips and traces, realistic materials (silicone, gold, copper, glass, foil), true-to-scale miniature parts, minimal and calm composition with generous spacing. No text, no labels, no callout lines, no logos, no brand names.
+```
+
+### 3b. Exploded view, v2 (use this; v1 came out with a giant battery and a broken-up band)
+
+```
+Use the attached bracelet as the exact design reference. Ultra-realistic exploded-view product render, PNG with a fully transparent background, wide 16:9 landscape composition.
+
+Composition: the bracelet stays one complete, unbroken closed loop, standing upright at a three-quarter angle on the left half of the image, exactly like the reference. Only the small wider section of the band, where the LED dot is, has been opened up. Its internal parts float out of that spot to the right in a single straight diagonal line, evenly spaced, like an Apple engineering hero shot. Every part keeps the same gentle curve as the band, so they all look like they were peeled out of it in order.
+
+Parts, in order from the band outward (exactly these five, nothing else):
+1. A tiny round frosted LED lens, 4 mm across.
+2. A thin flexible circuit board, about 35 mm long and 9 mm wide, curved to match the band, matte black with fine gold traces, with a few very small chips, one tiny RGB LED and a pinhead microphone.
+3. A slim curved lithium-polymer battery, a thin silver strip about 30 mm long, 7 mm wide and 2 mm thick, smaller than the circuit board.
+4. A small flat haptic vibration motor, a silver capsule about 8 mm long.
+5. A thin curved inner sensor plate, 30 mm long, with two tiny green LEDs and a photodiode in the middle and two small gold charging dots.
+
+Scale is critical: every part is tiny and delicate, matching a band that is only about 6 mm thick. Nothing is bigger than the wide section of the band it came out of. No extra shells, trays, frames, brackets or housings.
+
+Style: photorealistic studio render, soft diffused light from upper left, crisp micro detail, realistic materials (matte silicone, gold, copper, glass, foil), lots of empty space, calm and minimal. No text, no labels, no callout lines, no logos.
+```
+
+Fix-up lines if needed (send in the same chat):
+- "Keep the bracelet as one closed loop. Do not cut it into pieces."
+- "Make the battery much smaller and thinner, about the size of a stick of gum cut in half."
+- "Remove the bottom tray / housing piece entirely."
+
+Status (2026-12-09): v2 worked. In the site as `web/public/renders/inside-exploded-black.webp` (white version saved as `inside-exploded-white.webp`).
+
+### 3c. Underside close-up, fading into white → `inside-underside.png`
+
+Do NOT ask for a transparent background: GPT Image tends to paint a fake checkerboard. Ask for solid pure white instead; the site is white so it blends.
+
+```
+Use the attached bracelet and exploded-view images as the exact design reference. Ultra-realistic macro close-up product render of the underside (the skin side) of the wider section of this black silicone bracelet, wide 16:9 landscape composition.
+
+Camera looks at the inner surface of the band from slightly below, so we see the sensor area that touches the wrist: a smooth slightly raised sensor window in the middle with two tiny glowing green LEDs and a small dark photodiode between them, and two small round gold magnetic charging contacts beside it, all flush and neatly integrated into the matte black silicone. Part of the outer shell near the sensor is rendered as frosted, semi-transparent smoky silicone so you can faintly see the internals behind it: the thin curved circuit board with gold traces, the slim silver battery and the small haptic motor, exactly as in the exploded reference.
+
+The band runs horizontally across the frame and the image fades smoothly into pure white at the top and bottom edges (soft vertical gradient fade to #FFFFFF), so the product appears to float out of a white page. Shallow depth of field: the sensor window is razor sharp, the band softly falls out of focus toward the left and right.
+
+Background: solid pure white #FFFFFF everywhere. NOT transparent, NO checkerboard pattern, no gray backdrop, no floor, no visible shadow plane.
+
+Style: macro product photography, 100mm macro, soft diffused studio light from above, subtle glow from the green LEDs on the silicone, crisp micro detail, premium and minimal, Apple-level hero shot. No text, no labels, no callout lines, no logos.
+```
+
+Fix-up lines (same chat):
+- "Background must be solid white #FFFFFF, not a checkerboard."
+- "Fade the top and bottom edges to pure white more strongly."
+- "Show the underside / inner surface, not the outside with the LED dot."
+
+## 4. X-ray / see-through view → `inside-xray.png`
+
+```
+Use the attached bracelet as the exact design reference: same shape, same angle, standing upright on its edge in a three-quarter view. Create an ultra-realistic "x-ray" product render, PNG with a fully transparent background.
+
+The silicone shell is rendered as a frosted, semi-transparent smoky glass ghost of the bracelet, so the internals are clearly visible inside the wider section of the band: a thin flexible circuit board following the curve, a tiny Bluetooth chip, a small RGB LED glowing soft teal behind the round lens, a pinhead MEMS microphone, a slim curved lithium-polymer battery, a small flat haptic vibration motor, an optical heart-rate sensor with two tiny green LEDs on the inner side, and two small gold charging contacts. Fine copper and gold traces run through the thin part of the band.
+
+Style: photorealistic, premium tech hero shot, soft studio lighting, subtle internal glow from the LED, crisp detail, realistic scale (everything tiny and densely packed), clean and minimal. No text, no labels, no callout lines, no logos.
+```
+
+## 5. Cross-section close-up → `inside-section.png`
+
+```
+Use the attached bracelet as the exact design reference. Create an ultra-realistic macro cross-section render of the wider section of this bracelet, sliced cleanly in half to show its layers, PNG with a fully transparent background.
+
+Show, inside a matte black silicone outer skin about 4 mm thick: the round frosted LED lens on top with a tiny teal-glowing LED beneath it, a thin flexible circuit board with micro chips, a slim lithium-polymer battery cell, a small flat haptic motor, and on the bottom (skin side) an optical heart-rate sensor window with tiny green LEDs. The cut surface of the silicone is smooth and matte. Everything is tightly packed and realistically miniature.
+
+Style: macro product photography look, 100mm macro, soft diffused studio light, shallow but readable depth of field, premium and clean. No text, no labels, no logos.
+```
+
+## Tips for internal views
+- If it adds labels or text anyway, say: "remove all text and labels, keep everything else identical."
+- If the background isn't transparent, say: "same image, transparent PNG background." Or remove it with any free background remover before saving.
+- Keep the parts small. If it makes them look like a phone's insides, add "everything must fit inside a band about 4 mm thick."
