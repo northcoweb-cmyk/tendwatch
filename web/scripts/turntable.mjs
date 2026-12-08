@@ -35,9 +35,58 @@ const start = opt("start", 0);
 const probe = spawnSync(ffmpegPath, ["-hide_banner", "-i", input], { encoding: "utf8" });
 const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(probe.stderr || "");
 const duration = m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) : null;
-const end = opt("end", duration ?? NaN);
-if (!Number.isFinite(end) || end <= start) {
+if (!duration && !args.includes("--end")) {
   console.error("Could not read the video length. Pass --end <seconds>.");
+  process.exit(1);
+}
+
+/**
+ * Auto-loop: sample the clip at 24fps in tiny grayscale, then
+ *  1. find where the product looks most like the first frame again (one full turn),
+ *  2. flag any sudden jump (a cut or cross-fade) before that point.
+ */
+async function analyze() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "turntable-scan-"));
+  execFileSync(ffmpegPath, [
+    "-hide_banner", "-loglevel", "error", "-ss", String(start), "-i", input,
+    "-vf", "fps=24,scale=96:-1,format=gray", path.join(dir, "s-%04d.png"),
+  ]);
+  const names = fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort();
+  const px = await Promise.all(names.map((n) => sharp(path.join(dir, n)).raw().toBuffer()));
+  fs.rmSync(dir, { recursive: true, force: true });
+  const diff = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
+
+  const steps = px.slice(1).map((p, i) => diff(p, px[i]));
+  const sorted = [...steps].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)] || 0;
+
+  // Best match to frame 0, searching only after 40% of the clip (so we skip the start)
+  let best = -1, bestScore = Infinity;
+  for (let i = Math.floor(px.length * 0.4); i < px.length; i++) {
+    const d = diff(px[i], px[0]);
+    if (d < bestScore) { bestScore = d; best = i; }
+  }
+  const jumps = steps
+    .map((d, i) => ({ d, t: (i + 1) / 24 }))
+    .filter(({ d, t }) => t <= best / 24 && d > Math.max(median * 4, 2));
+  return { loopAt: start + best / 24, bestScore, median, jumps };
+}
+
+let end = opt("end", NaN);
+if (!Number.isFinite(end)) {
+  const a = await analyze();
+  end = a.loopAt;
+  console.log(`Auto-loop: one full turn ends at ${end.toFixed(2)}s (match score ${a.bestScore.toFixed(1)}, lower is better).`);
+  if (a.jumps.length) {
+    console.warn(
+      `WARNING: sudden jump at ${a.jumps.map((j) => (start + j.t).toFixed(2) + "s").join(", ")}. ` +
+        "The video probably cuts or cross-fades before finishing the turn. Regenerate it, or pass --end manually.",
+    );
+  }
+  if (a.bestScore > 12) console.warn("WARNING: no frame closely matches the start. The video may not complete a full turn.");
+}
+if (end <= start) {
+  console.error("--end must be after --start.");
   process.exit(1);
 }
 

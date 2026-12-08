@@ -150,24 +150,10 @@ Second 6-8: over-the-shoulder shot as the front-desk attendant slides a small ca
 Style: shot on a 35mm cinema camera, shallow depth of field, soft natural light, clean minimal color grade with neutral whites and deep blacks, premium tech-commercial feel, realistic skin and fabric, smooth stabilized camera moves. The bracelet design stays consistent in every shot. No on-screen text, no captions, no logos, no phone screens, no voiceover, no dialogue. Ambient city sound only.
 ```
 
-## 360 turntable (drag-to-spin on the site)
+## 360 turntable (drag-to-spin on the site), v2
 
-Flow mode: **Frames to Video**. Set the black render (`web/public/renders/bracelet-black.webp`) as BOTH the start frame and the end frame. That forces the video to end where it began, so the spin loops with no jump. 8 seconds, 16:9.
+Flow: model **Omni**, 8 seconds, 16:9. Attach the black render (`web/public/renders/bracelet-black.webp`) as the **start frame only. No end frame.** (v1 used it as both start and end frame; Flow ran out of time at ~250 degrees and cross-faded back to the end frame.)
 
-```
-Product turntable video. The exact bracelet from the reference frame, a thin matte black silicone band that gently swells on one side with one small flush teal LED, standing upright on its edge on an invisible turntable in the center of a seamless pure white studio.
+The prompt asks for 1.25 turns, so the clip always passes a full 360. `npm run turntable -- video.mp4` then finds the exact point where the bracelet matches the first frame again, trims there, and warns if it sees a cut or fade.
 
-The bracelet rotates exactly one full 360 degrees clockwise around its vertical axis over the whole clip, at a perfectly constant speed from the first frame to the last, with no acceleration, no slowing down and no pause. It ends in exactly the same position it started.
-
-The camera is completely locked: no zoom, no pan, no tilt, no camera movement at all. The bracelet stays centered and the same size in every frame. Lighting is fixed soft studio light that does not move; only the bracelet turns. Soft natural contact shadow under it. The LED stays a steady soft teal the whole time.
-
-The bracelet's shape, thickness and proportions never change while it turns: one continuous band, thickest on one side, no clasp, no screen, no extra parts. Photorealistic product render, sharp focus, pure white background, no text, no logos, no hands, no people, no music.
-```
-
-Check before using: the shape never morphs, the speed looks even, the last second lines up with the first. Generate 2-4 versions and keep the cleanest.
-
-Then add it to the site (from the `web` folder):
-
-    npm run turntable -- path\to\video.mp4
-
-If the spin is not quite one full turn, trim it: `--start 0 --end 7.6` (seconds where it looks the same as the start).
+See the chat on 2026-12-09 for the full prompt text (also pasted below).
