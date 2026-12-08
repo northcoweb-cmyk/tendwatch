@@ -1,3 +1,5 @@
+import { Logo } from "@/components/site/logo";
+
 const LINKS = [
   { href: "#how", label: "How it works" },
   { href: "#taps", label: "Taps" },
@@ -10,8 +12,8 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/75 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-6">
-        <a href="#" className="text-[19px] font-semibold tracking-[-0.04em]">
-          tend.
+        <a href="#" aria-label="tend. home" className="text-[20px]">
+          <Logo />
         </a>
         <nav className="hidden items-center gap-7 text-[12px] text-ink/80 md:flex">
           {LINKS.map((l) => (

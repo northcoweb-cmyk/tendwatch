@@ -129,3 +129,22 @@ Style: macro product photography look, 100mm macro, soft diffused studio light, 
 - If it adds labels or text anyway, say: "remove all text and labels, keep everything else identical."
 - If the background isn't transparent, say: "same image, transparent PNG background." Or remove it with any free background remover before saving.
 - Keep the parts small. If it makes them look like a phone's insides, add "everything must fit inside a band about 4 mm thick."
+
+---
+
+# Google Flow videos
+
+Reference image ("Ingredients to Video"): `web/public/renders/bracelet-black.webp` — the cleanest, most consistent shot of the product. Add `bracelet-white.webp` only for a white-band scene. Every clip on the site is tagged "AI-generated concept video".
+
+## Scene 1 — The package (8s, 16:9; re-run at 9:16 for social)
+
+```
+Use the reference image as the exact bracelet design: a thin matte black silicone band that gently swells on one side, with one small flush round LED. No other device on the wrist, no watch.
+
+Cinematic 8-second shot, natural daylight, modern city street outside a glass office building in the morning. Medium tracking shot following a man in his late 20s in a plain charcoal crewneck and dark chinos, walking toward the office entrance with a coffee in one hand. The bracelet is on his left wrist, clearly visible.
+
+Second 3: the camera pushes in to a close-up of his wrist. The bracelet gives a subtle double vibration (a tiny visible tremor in the band) and the LED glows soft warm amber twice. He glances down at it, a small knowing nod, and changes direction toward the building's front desk.
+
+Second 6-8: over-the-shoulder shot as the front-desk attendant slides a small cardboard package across the counter to him. He picks it up and walks off. Final beat: brief close-up of the bracelet, LED fading out.
+
+Style: shot on a 35mm cinema camera, shallow depth of field, soft natural light, clean minimal color grade with neutral whites and deep blacks, premium tech-commercial feel, realistic skin and fabric, smooth stabilized camera moves. The bracelet design stays consistent in every shot. No on-screen text, no captions, no logos, no phone screens, no voiceover, no dialogue. Ambient city sound only.
