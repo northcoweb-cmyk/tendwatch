@@ -71,7 +71,8 @@ export const Turntable = memo(function Turntable({
     const degrees = manifest.degrees ?? 360;
     let idleDir = 1; // ping-pong direction when the clip does not loop
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let pos = 0; // fractional frame index
+    let pos = 0; // target frame position (fractional), moved by input
+    let shown = 0; // what is on screen; eases toward pos every frame
     let velocity = 0; // frames per ms
     let dragging = false;
     let lastX = 0;
@@ -79,7 +80,7 @@ export const Turntable = memo(function Turntable({
     let lastInteraction = -Infinity;
     let visible = true;
     let raf = 0;
-    let drawn = -1;
+    let drawn = -1; // last drawn position, to skip identical redraws
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -102,14 +103,31 @@ export const Turntable = memo(function Turntable({
       if (pos > N - 1) { pos = N - 1; velocity = 0; }
     };
 
+    const wrapIndex = (i: number) => (loop ? ((i % N) + N) % N : Math.min(Math.max(i, 0), N - 1));
+
+    // Draw the frame under `shown`, then cross-blend the next frame by the
+    // fractional part, so motion between video frames is continuous, not stepped.
     const draw = () => {
-      const i = loop ? ((Math.round(pos) % N) + N) % N : Math.round(pos);
-      if (i === drawn) return;
-      drawn = i;
+      if (Math.abs(shown - drawn) < 0.004) return;
+      drawn = shown;
+      const base = Math.floor(shown);
+      const frac = shown - base;
+      const a = frames.current[wrapIndex(base)];
+      const b = frames.current[wrapIndex(base + 1)];
+      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(frames.current[i], 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(a, 0, 0, canvas.width, canvas.height);
+      if (frac > 0.01 && b !== a) {
+        ctx.globalAlpha = frac;
+        ctx.drawImage(b, 0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = 1;
+      }
+      const i = wrapIndex(Math.round(shown));
       wrap.setAttribute("aria-valuenow", String(Math.round((i / (loop ? N : N - 1)) * degrees)));
     };
+
+    // Idle speed in frames per ms: about 18 degrees per second, whatever the frame count
+    const idleSpeed = (N / degrees) * 0.018;
 
     // Dragging across the full width = one full turn
     const framesPerPx = () => N / Math.max(wrap.clientWidth, 1);
@@ -124,11 +142,14 @@ export const Turntable = memo(function Turntable({
           velocity *= Math.pow(0.94, dt / 16); // inertia decay
         } else if (!reduced && visible && now - lastInteraction > 2500) {
           // gentle idle spin; without a loop it sweeps back and forth
-          pos += dt * 0.006 * idleDir;
+          pos += dt * idleSpeed * idleDir;
           if (!loop && (pos >= N - 1 || pos <= 0)) idleDir *= -1;
         }
       }
       clamp();
+      // Critically damped follow: smooths out jittery pointer input and low frame rates
+      shown += (pos - shown) * (1 - Math.exp(-dt / 55));
+      if (Math.abs(pos - shown) < 0.002) shown = pos;
       draw();
       raf = requestAnimationFrame(tick);
     };
