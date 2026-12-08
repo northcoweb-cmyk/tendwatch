@@ -10,11 +10,10 @@ export default function TermsPage() {
     <LegalPage title="Terms of Use" updated="December 2026">
       <p>By using this website or joining the waitlist, you agree to these terms.</p>
 
-      <h2>Concept stage</h2>
+      <h2>In development</h2>
       <p>
-        Tend is a concept in development. Nothing on this site is for sale. Product images are concept renders and
-        videos are AI-generated illustrations of planned features. Features, specifications, timing and pricing
-        may change or never happen.
+        Tend is in development. Nothing on this site is for sale. Product images are renders and any videos are
+        AI-generated. Features, specifications, timing and pricing may change.
       </p>
 
       <h2>The waitlist</h2>
@@ -29,7 +28,7 @@ export default function TermsPage() {
       <h2>Third-party AIs</h2>
       <p>
         Names like Claude, ChatGPT, Grok and Perplexity belong to their owners. Tend is not affiliated with or
-        endorsed by them. Planned integrations depend on those services.
+        endorsed by them. Integrations depend on those services.
       </p>
 
       <h2>Content</h2>

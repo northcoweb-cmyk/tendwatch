@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { ConceptTag, ProductImage } from "@/components/site/product-image";
+import { ProductImage } from "@/components/site/product-image";
 
 /**
- * Sticky scroll section: the LED changes color as each illustrative moment
+ * Sticky scroll section: the LED changes color as each moment
  * scrolls by. Scenarios only use signals Tend can actually know (CLAUDE.md §3b).
  */
 const MOMENTS = [
@@ -85,14 +85,12 @@ export function LedStory() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-[12px] text-muted">Illustrative scenarios. Colors and patterns are not final.</p>
           </div>
 
           <div className="order-1 flex flex-col items-center md:order-2">
             <div className="w-[62%] max-w-[520px] md:w-full">
               <ProductImage tone="black" led={m.color} sizes="(min-width: 768px) 520px, 90vw" />
             </div>
-            <ConceptTag className="mt-1" />
           </div>
         </div>
       </div>

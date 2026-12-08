@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ConceptTag, ProductImage } from "@/components/site/product-image";
+import { ProductImage } from "@/components/site/product-image";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -24,7 +24,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 text-[13px] font-medium text-muted"
         >
           <span className="led-breathe h-1.5 w-1.5 rounded-full bg-[#2fd6a0]" />
-          Concept in development
+          Coming soon
         </motion.p>
 
         <motion.h1
@@ -64,7 +64,6 @@ export function Hero() {
         <motion.div style={{ scale, rotate, y }} className="w-[78%] max-w-[640px]">
           <ProductImage tone="black" priority sizes="(min-width: 768px) 640px, 80vw" />
         </motion.div>
-        <ConceptTag className="mt-2" />
       </motion.div>
     </section>
   );

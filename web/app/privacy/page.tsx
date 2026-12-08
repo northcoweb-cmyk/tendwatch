@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated="December 2026">
       <p>
-        Tend is a concept in development. Right now this website only runs a waitlist. This policy covers the
+        Tend is in development. Right now this website only runs a waitlist. This policy covers the
         website and waitlist only. A separate policy will cover the product before anything ships.
       </p>
 

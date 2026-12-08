@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Logo } from "@/components/site/logo";
-
 export function LegalPage({
   title,
   updated,
@@ -13,8 +11,8 @@ export function LegalPage({
   return (
     <main className="min-h-screen bg-paper text-ink">
       <div className="mx-auto max-w-2xl px-6 py-16 md:py-24">
-        <Link href="/" aria-label="tend. home" className="text-[24px]">
-          <Logo />
+        <Link href="/" className="text-[24px] font-semibold tracking-[-0.05em]">
+          tend.
         </Link>
         <div className="mt-12 rounded-2xl border border-ink/15 bg-ink/[0.03] px-5 py-4 text-sm">
           <strong>Draft, pending legal review.</strong> This page is a working draft and is not final.

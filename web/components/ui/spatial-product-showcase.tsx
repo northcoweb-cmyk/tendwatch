@@ -8,14 +8,13 @@
  * - Left/Right earbuds -> Black/White colorways, using the real concept renders.
  * - Dark theme -> clean white theme; blue/emerald accents -> neutral.
  * - Invented stats removed (battery %, "Connected", latency/bitrate bars).
- *   Feature rows are planned capabilities, no numbers.
  * - fixed positioning -> absolute, so it works as one section of a page.
  */
 
 import { useState } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { ArrowDownRight, Circle, HeartPulse, Mic, Vibrate, LucideIcon } from 'lucide-react';
-import { ConceptTag, ProductImage } from '@/components/site/product-image';
+import { ProductImage } from '@/components/site/product-image';
 
 // =========================================
 // 1. CONFIGURATION & DATA TYPES
@@ -150,9 +149,6 @@ const ProductVisual = ({ data, isLeft }: { data: ProductData; isLeft: boolean })
       </motion.div>
     </div>
 
-    <motion.div layout="position" className="absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap">
-      <ConceptTag />
-    </motion.div>
   </motion.div>
 );
 
@@ -197,10 +193,10 @@ const ProductDetails = ({ data, isLeft }: { data: ProductData; isLeft: boolean }
 
       <motion.a
         variants={ANIMATIONS.item}
-        href="#specs"
+        href="#breakdown"
         className={`mt-6 inline-flex items-center gap-1.5 text-[15px] text-[#0066cc] hover:underline ${flexDirClass}`}
       >
-        Planned specs <ArrowDownRight size={15} />
+        See inside <ArrowDownRight size={15} />
       </motion.a>
     </motion.div>
   );

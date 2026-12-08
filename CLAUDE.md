@@ -91,8 +91,8 @@ Minimalist, black and white, large type, whitespace, subtle motion. Smooth-touch
 **21st.dev prompt (saved verbatim — do not edit the file):** `docs/site-prompts/21st-spatial-product-showcase.txt` — the "spatial product showcase" component (two-option switcher, animated rings, feature bars). Founder's intent: use it to showcase the **Black and White colorways** (switcher = Black / White instead of Left / Right). When adapting it in the codebase, change only the copy so its default demo data doesn't become fake claims: swap the blue/emerald accents for black/white, replace the earbud copy, and drop or relabel the fake stats (battery %, "Connected", latency/bitrate bars) — they'd be invented numbers. Tag renders "Concept render."
 
 ## 7. Honesty and legal rules (hard rules)
-- "Concept in development" label everywhere. Never imply shipping or a real order flow.
-- Renders tagged "Concept render." AI videos tagged "AI-generated concept video" — small but legible.
+- Founder decision 2026-12-09: no "concept"/"idea" labels in the page body. Stage is shown as "Coming soon" + waitlist, and one footer line: "tend. is in development and not yet for sale. Product images are renders." Keep that footer line. Never imply shipping, a price, or a real order flow.
+- AI videos, if added, still get a small "AI-generated" tag (they show people and scenes that didn't happen).
 - No fake testimonials, reviews, user counts, press logos, or invented stats (FTC rule, Oct 2024). Videos are "illustrative scenarios".
 - Never claim to beat Whoop/Oura/Pebble. Never "medical-grade."
 - Waitlist only. If payments later: FTC Mail Order Rule, chargebacks, legal advice.

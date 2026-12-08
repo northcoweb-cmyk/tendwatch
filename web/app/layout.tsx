@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "tend. — Your AI finally knows your actual day",
   description:
-    "A thin bracelet that connects the AIs you already use to your real day. Concept in development. Join the waitlist.",
+    "A bracelet as thin as a hair tie that connects the AIs you already use to your real day. Join the waitlist.",
 };
 
 const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;

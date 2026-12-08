@@ -11,7 +11,7 @@ const RENDERS = {
 } as const;
 
 /**
- * Real concept render. `led` recolors the LED dot (illustrative states);
+ * Product render. `led` recolors the LED dot for the taps section;
  * "off" shows it dark. Renders sit on pure white, so on gray tiles use
  * `blend` to drop the white box (mix-blend-multiply).
  */
@@ -35,7 +35,7 @@ export function ProductImage({
     <div className={cn("relative", className)}>
       <Image
         src={r.src}
-        alt={`${tone === "black" ? "Black" : "White"} Tend bracelet, concept render`}
+        alt={`${tone === "black" ? "Black" : "White"} tend. bracelet`}
         priority={priority}
         sizes={sizes}
         placeholder="empty"
@@ -75,25 +75,5 @@ export function ProductImage({
         </span>
       ) : null}
     </div>
-  );
-}
-
-export function ConceptTag({
-  children = "Concept render",
-  className,
-}: {
-  children?: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted",
-        className,
-      )}
-    >
-      <span className="h-1 w-1 rounded-full bg-current" />
-      {children}
-    </span>
   );
 }
