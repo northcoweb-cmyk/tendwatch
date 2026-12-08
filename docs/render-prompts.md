@@ -148,3 +148,4 @@ Second 3: the camera pushes in to a close-up of his wrist. The bracelet gives a 
 Second 6-8: over-the-shoulder shot as the front-desk attendant slides a small cardboard package across the counter to him. He picks it up and walks off. Final beat: brief close-up of the bracelet, LED fading out.
 
 Style: shot on a 35mm cinema camera, shallow depth of field, soft natural light, clean minimal color grade with neutral whites and deep blacks, premium tech-commercial feel, realistic skin and fabric, smooth stabilized camera moves. The bracelet design stays consistent in every shot. No on-screen text, no captions, no logos, no phone screens, no voiceover, no dialogue. Ambient city sound only.
+```
