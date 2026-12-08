@@ -80,7 +80,7 @@ export const Turntable = memo(function Turntable({
     let lastInteraction = -Infinity;
     let visible = true;
     let raf = 0;
-    let drawn = -1; // last drawn position, to skip identical redraws
+    let drawn = -1; // last drawn frame, to skip identical redraws
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -105,24 +105,16 @@ export const Turntable = memo(function Turntable({
 
     const wrapIndex = (i: number) => (loop ? ((i % N) + N) % N : Math.min(Math.max(i, 0), N - 1));
 
-    // Draw the frame under `shown`, then cross-blend the next frame by the
-    // fractional part, so motion between video frames is continuous, not stepped.
+    // Draw the single nearest frame (no blending: blending two frames looks blurry).
+    // Smoothness comes from using every video frame plus the eased `shown` value.
     const draw = () => {
-      if (Math.abs(shown - drawn) < 0.004) return;
-      drawn = shown;
-      const base = Math.floor(shown);
-      const frac = shown - base;
-      const a = frames.current[wrapIndex(base)];
-      const b = frames.current[wrapIndex(base + 1)];
-      ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(a, 0, 0, canvas.width, canvas.height);
-      if (frac > 0.01 && b !== a) {
-        ctx.globalAlpha = frac;
-        ctx.drawImage(b, 0, 0, canvas.width, canvas.height);
-        ctx.globalAlpha = 1;
-      }
       const i = wrapIndex(Math.round(shown));
+      if (i === drawn) return;
+      drawn = i;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(frames.current[i], 0, 0, canvas.width, canvas.height);
       wrap.setAttribute("aria-valuenow", String(Math.round((i / (loop ? N : N - 1)) * degrees)));
     };
 

@@ -175,7 +175,7 @@ for (let i = 0; i < files.length; i++) {
   if (gain !== 1) img = img.linear(gain, 0);
   const info = await img
     .resize({ width: WIDTH, withoutEnlargement: true })
-    .webp({ quality: 82 })
+    .webp({ quality: 90, smartSubsample: true })
     .toFile(out);
   width = info.width;
   height = info.height;
