@@ -1,5 +1,4 @@
 import { MotionProvider } from "@/components/site/motion-provider";
-import ColorwayShowcase from "@/components/ui/spatial-product-showcase";
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
 import { LedStory } from "@/components/site/led-story";
@@ -15,9 +14,6 @@ export default function Home() {
       <main>
         <Hero />
         <Spin />
-        <section id="design" aria-label="Colorways">
-          <ColorwayShowcase />
-        </section>
         <Breakdown />
         <LedStory />
         <UseCases />
