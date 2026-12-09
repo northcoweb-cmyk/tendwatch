@@ -22,7 +22,7 @@ export function Hero() {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-white">
-      <div className="mx-auto grid min-h-[calc(100dvh-3.5rem)] max-w-7xl grid-cols-1 items-center gap-6 px-6 py-16 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-20">
+      <div className="mx-auto grid min-h-[calc(100dvh-3.5rem)] max-w-7xl grid-cols-1 items-center gap-2 px-6 py-10 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-20">
         {/* Copy */}
         <div className="order-2 md:order-1">
           <motion.p
@@ -91,7 +91,7 @@ export function Hero() {
           transition={{ ...spring, delay: 0.1 }}
           className="order-1 flex justify-center md:order-2 md:justify-end"
         >
-          <motion.div style={{ y, rotate }} className="relative w-[78%] max-w-[560px] md:w-full">
+          <motion.div style={{ y, rotate }} className="relative w-[58%] max-w-[560px] md:w-full">
             <motion.div
               animate={{ y: [-6, 6, -6] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}

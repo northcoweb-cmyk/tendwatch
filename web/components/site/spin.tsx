@@ -18,7 +18,7 @@ export function Spin() {
   const manifest = readManifest();
   return (
     <section id="spin" className="bg-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 md:grid-cols-[1fr_1.6fr] md:items-center md:gap-16 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 pb-6 pt-16 md:grid-cols-[1fr_1.6fr] md:pb-32 md:pt-32 md:items-center md:gap-16 md:py-32">
         <div>
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">360 view</p>

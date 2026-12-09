@@ -44,14 +44,14 @@ const PARTS = [
 export function Breakdown() {
   return (
     <section id="breakdown" className="bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-28 md:py-40">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-40">
         <SectionHead
           kicker="Inside"
           title="Five parts. One thin band."
           note="Everything lives in the slightly thicker side of the band. The rest stays as thin as a hair tie."
         />
 
-        <Reveal className="mt-16 md:mt-20">
+        <Reveal className="mt-10 md:mt-20">
           <Image
             src={explodedBlack}
             alt="Exploded view of the tend. bracelet: LED lens, flex circuit board, battery, haptic motor and sensor plate."
@@ -61,7 +61,7 @@ export function Breakdown() {
           />
         </Reveal>
 
-        <div className="mt-16 grid gap-16 md:mt-24 md:grid-cols-[1.25fr_1fr] md:gap-24">
+        <div className="mt-10 grid gap-12 md:mt-24 md:grid-cols-[1.25fr_1fr] md:gap-24">
           <ol className="divide-y divide-zinc-200/80 border-y border-zinc-200/80">
             {PARTS.map((p, i) => (
               <li key={p.name}>
@@ -112,7 +112,7 @@ const AIS = [
 export function WorksWith() {
   return (
     <section id="ai" className="bg-tile">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-28 md:grid-cols-[1fr_1.15fr] md:items-center md:gap-20 md:py-36">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-[1fr_1.15fr] md:items-center md:gap-20 md:py-36">
         <div>
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Bring your own AI</p>
@@ -159,7 +159,7 @@ export function PrivacyStrip() {
   ];
   return (
     <section id="privacy" className="bg-white">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-28 md:grid-cols-[1fr_1.25fr] md:gap-24 md:py-36">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-[1fr_1.25fr] md:gap-24 md:py-36">
         <div>
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Privacy</p>

@@ -48,9 +48,9 @@ const SCENARIOS: Scenario[] = [
       { kind: "trigger", time: "6:41 PM", text: "Dinner with Maya at 7:30. Traffic just added 12 minutes.", knows: ["Calendar", "Location"] },
       { kind: "tap", pattern: "Three quick taps", taps: 3 },
       { kind: "you", text: "How bad is it?" },
-      { kind: "ai", text: "Leave in the next 4 minutes and you're on time. Harbor Rd is clear. Want me to send the route to your car?" },
-      { kind: "you", text: "Yeah, and tell Maya I'm on my way." },
-      { kind: "done", text: "Route sent to your car · Text sent to Maya" },
+      { kind: "ai", text: "Leave in the next 4 minutes and you're on time. Harbor Rd is clear. Want the route?" },
+      { kind: "you", text: "Yeah, open it." },
+      { kind: "done", text: "Route open in Google Maps · ETA 7:28" },
     ],
   },
   {
@@ -67,7 +67,7 @@ const SCENARIOS: Scenario[] = [
       { kind: "you", text: "What did it find?" },
       { kind: "ai", text: "Two good options to Denver under $400. The 8:05 AM nonstop gets you in before your 1:00 meeting. Book it?" },
       { kind: "you", text: "Book the 8:05. Aisle." },
-      { kind: "done", text: "Booked · Confirmation in your inbox" },
+      { kind: "done", text: "Added to Google Calendar · Confirmation in Gmail" },
     ],
   },
   {
@@ -83,8 +83,8 @@ const SCENARIOS: Scenario[] = [
       { kind: "tap", pattern: "Two taps", taps: 2 },
       { kind: "you", text: "Give me the 20-second version." },
       { kind: "ai", text: "Partner at Northline. Last time she pushed on battery life and asked for waitlist numbers. Lead with the prototype timeline." },
-      { kind: "you", text: "Send me the deck link." },
-      { kind: "done", text: "Deck link sent to your phone" },
+      { kind: "you", text: "Pin the deck for me." },
+      { kind: "done", text: "Deck pinned in Slack · Opened in Google Drive" },
     ],
   },
   {
@@ -101,7 +101,7 @@ const SCENARIOS: Scenario[] = [
       { kind: "you", text: "What's good around here?" },
       { kind: "ai", text: "Smoke & Rye is a 6-minute walk and does a double smash burger with Swiss, basically your usual. Open until 11." },
       { kind: "you", text: "Walk me there." },
-      { kind: "done", text: "Walking directions on your phone" },
+      { kind: "done", text: "Walking directions open in Google Maps" },
     ],
   },
   {
@@ -116,9 +116,9 @@ const SCENARIOS: Scenario[] = [
       { kind: "trigger", time: "10:14 PM", text: "You slept 5 hours last night and your first meeting is at 7:00.", knows: ["Sleep", "Calendar"] },
       { kind: "tap", pattern: "One slow pulse", taps: 1 },
       { kind: "you", text: "What can I move?" },
-      { kind: "ai", text: "Your 7:00 is an internal sync with Sam. I can ask to push it to 9:30 so you get a full night." },
+      { kind: "ai", text: "Your 7:00 is an internal sync with Sam. I can ask him to push it to 9:30 so you get a full night." },
       { kind: "you", text: "Do it." },
-      { kind: "done", text: "Request sent to Sam · Alarm moved to 8:15" },
+      { kind: "done", text: "Asked Sam in Slack · Moved in Google Calendar" },
     ],
   },
 ];
@@ -167,7 +167,7 @@ export function Conversations() {
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16 md:py-36">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-16 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16 md:py-36">
         {/* Left: scenario picker */}
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">In real life</p>
@@ -176,7 +176,7 @@ export function Conversations() {
             Five moments from a normal week. The band notices, taps you once, and the AI you already use does the rest.
           </p>
 
-          <ul className="mt-10 grid gap-1.5">
+          <ul className="mt-10 hidden gap-1.5 lg:grid">
             {SCENARIOS.map((s, i) => {
               const isActive = i === active;
               return (
@@ -215,8 +215,30 @@ export function Conversations() {
           </ul>
         </div>
 
-        {/* Right: the phone */}
-        <div ref={ref} className="flex justify-center lg:justify-end">
+        {/* Right: the phone. On phones, the scenario chips sit right above it so taps change what you see */}
+        <div ref={ref} className="flex min-w-0 flex-col items-center gap-5 lg:items-end">
+          <div className="-mx-6 w-[calc(100%+3rem)] lg:hidden">
+            <ul className="flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
+              {SCENARIOS.map((s, i) => {
+                const isActive = i === active;
+                return (
+                  <li key={s.id} className="snap-start">
+                    <button
+                      type="button"
+                      onClick={() => pick(i)}
+                      aria-pressed={isActive}
+                      className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[14px] transition-colors duration-200 active:scale-[0.97] ${
+                        isActive ? "border-ink bg-ink text-white" : "border-zinc-200 bg-white text-ink"
+                      }`}
+                    >
+                      <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
+                      {s.title}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           <Phone scenario={scenario} steps={scenario.steps.slice(0, visible)} reduced={!!reduced} />
         </div>
       </div>
@@ -238,7 +260,7 @@ function Phone({ scenario, steps, reduced }: { scenario: Scenario; steps: Step[]
     .reverse();
 
   return (
-    <div className="relative w-full max-w-[380px]">
+    <div className="relative w-full max-w-[300px] sm:max-w-[380px]">
       {/* Frame */}
       <div className="relative rounded-[3.25rem] bg-[#111113] p-[11px] shadow-[0_40px_80px_-30px_rgba(24,24,27,0.45)] ring-1 ring-black/10">
         <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2.6rem] bg-[#0c0c0e]">

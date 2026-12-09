@@ -112,7 +112,7 @@ function Dot({ color }: { color: string }) {
 export function UseCases() {
   return (
     <section id="use-cases" className="bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-28 md:py-36">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-36">
         <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
           <div>
             <Reveal>
