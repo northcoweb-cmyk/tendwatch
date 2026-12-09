@@ -6,8 +6,8 @@ import { CheckCircleIcon } from "@phosphor-icons/react";
 import { LED } from "@/lib/led";
 
 /**
- * Five scenarios played out step by step: what the band notices, the tap,
- * what you say, what your AI answers, what got done.
+ * Use cases, each played out on a phone lock screen: what the band notices,
+ * the tap, what you say, what your AI answers, what got done.
  * Triggers only use signals the band/phone actually know (CLAUDE.md §3b).
  */
 
@@ -18,10 +18,12 @@ type Step =
   | { kind: "ai"; text: string }
   | { kind: "done"; text: string };
 
+type Group = "Work" | "Life" | "Body";
+
 type Scenario = {
   id: string;
   title: string;
-  mode: "Work" | "Life";
+  group: Group;
   ai: { name: string; logo: string };
   color: string;
   colorName: string;
@@ -35,29 +37,16 @@ const GROK = { name: "Grok", logo: "/logos/grok.svg" };
 const PERPLEXITY = { name: "Perplexity", logo: "/logos/perplexity.svg" };
 const CHATGPT = { name: "ChatGPT", logo: "/logos/chatgpt.svg" };
 
+/** You start these yourself: three taps on the light, then talk. */
+const TRIPLE_TAP: Step = { kind: "tap", pattern: "Three taps on the light", taps: 3 };
+
 const SCENARIOS: Scenario[] = [
-  {
-    id: "leave",
-    date: "Friday, March 13",
-    title: "Running late for dinner",
-    mode: "Life",
-    ai: GROK,
-    color: LED.leave,
-    colorName: "Coral",
-    steps: [
-      { kind: "trigger", time: "6:41 PM", text: "Dinner with Maya at 7:30. Traffic just added 12 minutes.", knows: ["Calendar", "Location"] },
-      { kind: "tap", pattern: "Three quick taps", taps: 3 },
-      { kind: "you", text: "How bad is it?" },
-      { kind: "ai", text: "Leave in the next 4 minutes and you're on time. Harbor Rd is clear. Want the route?" },
-      { kind: "you", text: "Yeah, open it." },
-      { kind: "done", text: "Route open in Google Maps · ETA 7:28" },
-    ],
-  },
+  // ---------------- Work ----------------
   {
     id: "agent",
+    group: "Work",
     date: "Tuesday, March 10",
-    title: "Your agent found a flight",
-    mode: "Work",
+    title: "Agent finished",
     ai: CLAUDE,
     color: LED.agent,
     colorName: "Green",
@@ -72,15 +61,15 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "meeting",
+    group: "Work",
     date: "Wednesday, March 11",
-    title: "Investor call in ten",
-    mode: "Work",
+    title: "Meeting in ten",
     ai: CLAUDE,
     color: LED.meeting,
     colorName: "Yellow",
     steps: [
       { kind: "trigger", time: "2:50 PM", text: "Call with Priya Shah starts at 3:00.", knows: ["Calendar"] },
-      { kind: "tap", pattern: "Two taps", taps: 2 },
+      { kind: "tap", pattern: "A double tap", taps: 2 },
       { kind: "you", text: "Give me the 20-second version." },
       { kind: "ai", text: "Partner at Northline. Last time she pushed on battery life and asked for waitlist numbers. Lead with the prototype timeline." },
       { kind: "you", text: "Pin the deck for me." },
@@ -88,15 +77,82 @@ const SCENARIOS: Scenario[] = [
     ],
   },
   {
+    id: "message",
+    group: "Work",
+    date: "Thursday, March 12",
+    title: "A message that matters",
+    ai: CLAUDE,
+    color: LED.message,
+    colorName: "Pink",
+    steps: [
+      { kind: "trigger", time: "1:37 PM", text: "Your cofounder in Slack: “Can we talk before the 4:00?”", knows: ["Messages you connect"] },
+      { kind: "tap", pattern: "One long, soft tap", taps: 1 },
+      { kind: "you", text: "When am I free?" },
+      { kind: "ai", text: "You're open 3:30 to 4:00. Want me to send her that slot?" },
+      { kind: "you", text: "Send it." },
+      { kind: "done", text: "3:30 sent in Slack · Held in Google Calendar" },
+    ],
+  },
+  {
+    id: "thought",
+    group: "Work",
+    date: "Thursday, March 12",
+    title: "Catch a thought",
+    ai: CLAUDE,
+    color: LED.listening,
+    colorName: "White",
+    steps: [
+      { kind: "trigger", time: "5:52 PM", text: "Walking out of the office. An idea hits.", knows: ["Triple tap"] },
+      TRIPLE_TAP,
+      { kind: "you", text: "Idea: first 100 on the waitlist get to test the prototype." },
+      { kind: "ai", text: "Saved to your Ideas page and tagged “waitlist.”" },
+      { kind: "done", text: "Added to Notion" },
+    ],
+  },
+  // ---------------- Life ----------------
+  {
+    id: "leave",
+    group: "Life",
+    date: "Friday, March 13",
+    title: "Time to leave",
+    ai: GROK,
+    color: LED.leave,
+    colorName: "Coral",
+    steps: [
+      { kind: "trigger", time: "6:41 PM", text: "Dinner with Maya at 7:30. Traffic just added 12 minutes.", knows: ["Calendar", "Location, if on"] },
+      { kind: "tap", pattern: "Three quick taps", taps: 3 },
+      { kind: "you", text: "How bad is it?" },
+      { kind: "ai", text: "Leave in the next 4 minutes and you're on time. Harbor Rd is clear. Want the route?" },
+      { kind: "you", text: "Yeah, open it." },
+      { kind: "done", text: "Route open in Google Maps · ETA 7:28" },
+    ],
+  },
+  {
+    id: "errand",
+    group: "Life",
+    date: "Friday, March 13",
+    title: "Errand nearby",
+    ai: CHATGPT,
+    color: LED.nearby,
+    colorName: "Amber",
+    steps: [
+      { kind: "trigger", time: "5:24 PM", text: "You're two blocks from the pharmacy, and the refill is on your list.", knows: ["Location, if on", "Your AI's memory"] },
+      { kind: "tap", pattern: "Two short taps", taps: 2 },
+      { kind: "you", text: "Is it still open?" },
+      { kind: "ai", text: "Open until 9 and it's on your way home. Two minutes out of your way." },
+      { kind: "done", text: "Directions open in Google Maps" },
+    ],
+  },
+  {
     id: "trip",
+    group: "Life",
     date: "Saturday, March 14",
-    title: "Hungry on a trip",
-    mode: "Life",
+    title: "Somewhere you'd like",
     ai: PERPLEXITY,
     color: LED.nearby,
     colorName: "Amber",
     steps: [
-      { kind: "trigger", time: "8:03 PM", text: "You're in a new city, it's dinnertime, and you always order the same thing.", knows: ["Location", "Your AI's memory"] },
+      { kind: "trigger", time: "8:03 PM", text: "You're in a new city, it's dinnertime, and you always order the same thing.", knows: ["Location, if on", "Your AI's memory"] },
       { kind: "tap", pattern: "Two short taps", taps: 2 },
       { kind: "you", text: "What's good around here?" },
       { kind: "ai", text: "Smoke & Rye is a 6-minute walk and does a double smash burger with Swiss, basically your usual. Open until 11." },
@@ -105,10 +161,53 @@ const SCENARIOS: Scenario[] = [
     ],
   },
   {
+    id: "life",
+    group: "Life",
+    date: "Monday, March 16",
+    title: "Switch to Life",
+    ai: GROK,
+    color: LED.life,
+    colorName: "Blue",
+    steps: [
+      { kind: "trigger", time: "6:00 PM", text: "6:00 PM. The work day you set is over.", knows: ["Time"] },
+      { kind: "tap", pattern: "A rising double tap", taps: 2 },
+      { kind: "done", text: "Life mode on · Grok takes over from Claude" },
+    ],
+  },
+  // ---------------- Body ----------------
+  {
+    id: "move",
+    group: "Body",
+    date: "Tuesday, March 17",
+    title: "Been still a while",
+    ai: CHATGPT,
+    color: LED.move,
+    colorName: "Cyan",
+    steps: [
+      { kind: "trigger", time: "3:18 PM", text: "Two hours at the desk without moving.", knows: ["Motion"] },
+      { kind: "tap", pattern: "One gentle nudge", taps: 1 },
+      { kind: "done", text: "Nudged once · It won't ask again this afternoon" },
+    ],
+  },
+  {
+    id: "winddown",
+    group: "Body",
+    date: "Tuesday, March 17",
+    title: "Wind down",
+    ai: CHATGPT,
+    color: LED.winddown,
+    colorName: "Violet",
+    steps: [
+      { kind: "trigger", time: "10:31 PM", text: "It's close to your usual bedtime and tomorrow starts at 7:00.", knows: ["Sleep", "Calendar"] },
+      { kind: "tap", pattern: "One slow pulse", taps: 1 },
+      { kind: "done", text: "First event tomorrow: 7:00 in Google Calendar" },
+    ],
+  },
+  {
     id: "sleep",
+    group: "Body",
     date: "Sunday, March 15",
-    title: "Short on sleep",
-    mode: "Life",
+    title: "Rough night, lighter day",
     ai: CHATGPT,
     color: LED.winddown,
     colorName: "Violet",
@@ -121,11 +220,28 @@ const SCENARIOS: Scenario[] = [
       { kind: "done", text: "Asked Sam in Slack · Moved in Google Calendar" },
     ],
   },
+  {
+    id: "pause",
+    group: "Body",
+    date: "Saturday, March 14",
+    title: "Do not disturb",
+    ai: GROK,
+    color: LED.listening,
+    colorName: "White",
+    steps: [
+      { kind: "trigger", time: "7:05 PM", text: "Sitting down to a long dinner. No interruptions.", knows: ["You"] },
+      TRIPLE_TAP,
+      { kind: "you", text: "Pause." },
+      { kind: "done", text: "Paused · Sensors and taps off until you say so" },
+    ],
+  },
 ];
+
+const GROUPS: Group[] = ["Work", "Life", "Body"];
 
 /** How long each step stays before the next one appears (ms). */
 const STEP_MS: Record<Step["kind"], number> = { trigger: 1500, tap: 1700, you: 1500, ai: 2300, done: 1400 };
-const HOLD_AT_END = 3800;
+const HOLD_AT_END = 3400;
 
 export function Conversations() {
   const ref = useRef<HTMLDivElement>(null);
@@ -157,9 +273,11 @@ export function Conversations() {
     setShown(1);
   }
 
+  const trigger = scenario.steps[0] as Extract<Step, { kind: "trigger" }>;
+
   return (
-    <section id="conversations" className="relative overflow-hidden bg-white text-ink">
-      {/* Scenario-colored glow behind everything */}
+    <section id="use-cases" className="relative overflow-hidden bg-white text-ink">
+      {/* Soft glow in the active moment's LED color */}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -167,62 +285,68 @@ export function Conversations() {
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-16 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16 md:py-36">
-        {/* Left: scenario picker */}
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">In real life</p>
-          <h2 className="display mt-4 max-w-[12ch] text-4xl tracking-tighter md:text-6xl">Feel it. Ask. Done.</h2>
-          <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-muted">
-            Five moments from a normal week. The band notices, taps you once, and the AI you already use does the rest.
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-16 md:py-36">
+        {/* Left: heading + grouped moments */}
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Use cases</p>
+          <h2 className="display mt-4 max-w-[14ch] text-4xl tracking-tighter md:text-6xl">A color for every kind of moment.</h2>
+          <p className="mt-6 max-w-[42ch] text-[16px] leading-relaxed text-muted">
+            Each tap has its own color and pattern, so you know what it is without looking. Pick a moment and watch it
+            play out on your phone.
           </p>
 
-          <ul className="mt-10 hidden gap-1.5 lg:grid">
-            {SCENARIOS.map((s, i) => {
-              const isActive = i === active;
-              return (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    onClick={() => pick(i)}
-                    aria-pressed={isActive}
-                    className={`relative w-full overflow-hidden rounded-2xl px-4 py-3.5 text-left transition-colors duration-300 active:scale-[0.99] ${
-                      isActive ? "bg-tile" : "hover:bg-tile/60"
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ background: s.color, boxShadow: isActive ? `0 0 12px 2px ${s.color}88` : "none" }}
-                      />
-                      <span className={`text-[15px] ${isActive ? "text-ink" : "text-muted"}`}>{s.title}</span>
-                      <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-muted/80">
-                        {s.mode}
-                      </span>
-                    </span>
-                    {isActive ? (
-                      <motion.span
-                        className="absolute bottom-0 left-0 h-px"
-                        style={{ background: s.color }}
-                        initial={false}
-                        animate={{ width: `${(visible / total) * 100}%` }}
-                        transition={{ type: "spring", stiffness: 100, damping: 20 }}
-                      />
-                    ) : null}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="mt-10 hidden gap-8 lg:grid">
+            {GROUPS.map((g) => (
+              <div key={g}>
+                <p className="mb-2 text-[13px] font-semibold text-muted">{g}</p>
+                <ul className="grid gap-1">
+                  {SCENARIOS.map((sc, i) => {
+                    if (sc.group !== g) return null;
+                    const isActive = i === active;
+                    return (
+                      <li key={sc.id}>
+                        <button
+                          type="button"
+                          onClick={() => pick(i)}
+                          aria-pressed={isActive}
+                          className={`relative w-full overflow-hidden rounded-xl px-3.5 py-2.5 text-left transition-colors duration-300 active:scale-[0.99] ${
+                            isActive ? "bg-tile" : "hover:bg-tile/60"
+                          }`}
+                        >
+                          <span className="flex items-center gap-3">
+                            <span
+                              className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/10"
+                              style={{ background: sc.color, boxShadow: isActive ? `0 0 12px 2px ${sc.color}88` : "none" }}
+                            />
+                            <span className={`text-[15px] ${isActive ? "font-medium text-ink" : "text-muted"}`}>{sc.title}</span>
+                          </span>
+                          {isActive ? (
+                            <motion.span
+                              className="absolute bottom-0 left-0 h-px"
+                              style={{ background: sc.color }}
+                              initial={false}
+                              animate={{ width: `${(visible / total) * 100}%` }}
+                              transition={{ type: "spring", stiffness: 100, damping: 20 }}
+                            />
+                          ) : null}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Right: the phone. On phones, the scenario chips sit right above it so taps change what you see */}
-        <div ref={ref} className="flex min-w-0 flex-col items-center gap-5 lg:items-end">
+        {/* Right: the phone. On phones, the moment chips sit right above it so a tap visibly changes it */}
+        <div ref={ref} className="flex min-w-0 flex-col items-center gap-4 lg:items-end">
           <div className="-mx-6 w-[calc(100%+3rem)] lg:hidden">
             <ul className="flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
-              {SCENARIOS.map((s, i) => {
+              {SCENARIOS.map((sc, i) => {
                 const isActive = i === active;
                 return (
-                  <li key={s.id} className="snap-start">
+                  <li key={sc.id} className="snap-start">
                     <button
                       type="button"
                       onClick={() => pick(i)}
@@ -231,15 +355,26 @@ export function Conversations() {
                         isActive ? "border-ink bg-ink text-white" : "border-zinc-200 bg-white text-ink"
                       }`}
                     >
-                      <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
-                      {s.title}
+                      <span className="h-2 w-2 rounded-full ring-1 ring-black/10" style={{ background: sc.color }} />
+                      {sc.title}
                     </button>
                   </li>
                 );
               })}
             </ul>
           </div>
+
           <Phone scenario={scenario} steps={scenario.steps.slice(0, visible)} reduced={!!reduced} />
+
+          {/* What this moment uses */}
+          <div className="flex w-full max-w-[300px] flex-wrap items-center justify-center gap-1.5 sm:max-w-[380px] lg:justify-end">
+            <span className="text-[12px] text-muted">Uses</span>
+            {trigger.knows.map((k) => (
+              <span key={k} className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                {k}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

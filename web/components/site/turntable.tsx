@@ -24,9 +24,12 @@ export type TurntableManifest = {
 export const Turntable = memo(function Turntable({
   manifest,
   className,
+  poster = false,
 }: {
   manifest: TurntableManifest;
   className?: string;
+  /** Show the first frame right away (no loading bar) until all frames are ready. Use in the hero. */
+  poster?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -231,7 +234,26 @@ export const Turntable = memo(function Turntable({
           }}
         />
 
-        {!ready ? (
+        {!ready && poster ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={manifest.pattern.replace("{n}", "1".padStart(manifest.pad, "0"))}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full select-none"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent)",
+              maskComposite: "intersect",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent)",
+              WebkitMaskComposite: "source-in",
+            }}
+            draggable={false}
+          />
+        ) : null}
+
+        {!ready && !poster ? (
           <div className="absolute inset-0 grid place-items-center">
             <div className="w-40">
               <div className="h-1 overflow-hidden rounded-full bg-tile">
@@ -246,7 +268,7 @@ export const Turntable = memo(function Turntable({
       </div>
 
       <p
-        className={`mt-4 flex items-center justify-center gap-2 text-[13px] text-muted transition-opacity duration-500 ${
+        className={`mt-1 flex items-center justify-center gap-2 text-[13px] text-muted transition-opacity md:mt-4 duration-500 ${
           hintGone ? "opacity-0" : "opacity-100"
         }`}
         aria-hidden

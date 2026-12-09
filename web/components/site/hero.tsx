@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ProductImage } from "@/components/site/product-image";
+import { Turntable, type TurntableManifest } from "@/components/site/turntable";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 
 const spring = { type: "spring" as const, stiffness: 100, damping: 20 };
@@ -14,17 +14,12 @@ const AIS = [
   { name: "Perplexity", logo: "/logos/perplexity.svg" },
 ];
 
-export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, -10]);
-
+export function Hero({ manifest }: { manifest: TurntableManifest | null }) {
   return (
-    <section ref={ref} className="relative overflow-hidden bg-white">
-      <div className="mx-auto grid min-h-[calc(100dvh-3.5rem)] max-w-7xl grid-cols-1 items-center gap-2 px-6 py-10 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-20">
+    <section className="relative overflow-hidden bg-white">
+      <div className="mx-auto grid min-h-[calc(100dvh-3.5rem)] max-w-7xl grid-cols-1 items-center gap-0 px-6 pb-8 pt-4 md:grid-cols-[1fr_1.1fr] md:gap-10 md:py-16">
         {/* Copy */}
-        <div className="order-2 md:order-1">
+        <div className="order-2 mt-4 md:order-1 md:mt-0">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -42,7 +37,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...spring, delay: 0.06 }}
-            className="display mt-6 max-w-[14ch] text-[2.75rem] tracking-tighter md:text-6xl"
+            className="display mt-5 max-w-[14ch] text-[2.6rem] tracking-tighter md:mt-6 md:text-6xl"
           >
             Your AI finally knows your actual day.
           </motion.h1>
@@ -51,7 +46,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...spring, delay: 0.14 }}
-            className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-muted"
+            className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-muted md:mt-6 md:text-[17px]"
           >
             A bracelet as thin as a hair tie. It connects the AIs you already use to your real day, and taps your
             wrist only when something matters.
@@ -61,7 +56,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...spring, delay: 0.22 }}
-            className="mt-10"
+            className="mt-7 md:mt-10"
           >
             <WaitlistForm id="waitlist" />
           </motion.div>
@@ -84,21 +79,18 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Product */}
+        {/* Product: the draggable 360 view is the hero */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ ...spring, delay: 0.1 }}
           className="order-1 flex justify-center md:order-2 md:justify-end"
         >
-          <motion.div style={{ y, rotate }} className="relative w-[58%] max-w-[560px] md:w-full">
-            <motion.div
-              animate={{ y: [-6, 6, -6] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ProductImage tone="black" priority sizes="(min-width: 768px) 560px, 80vw" />
-            </motion.div>
-          </motion.div>
+          {manifest ? (
+            <Turntable manifest={manifest} poster className="w-[70%] max-w-[640px] md:w-full" />
+          ) : (
+            <ProductImage tone="black" priority sizes="(min-width: 768px) 560px, 80vw" className="w-[58%] max-w-[560px] md:w-full" />
+          )}
         </motion.div>
       </div>
     </section>
