@@ -5,6 +5,7 @@ const LINKS = [
   { href: "#breakdown", label: "Inside" },
   { href: "#taps", label: "Taps" },
   { href: "#use-cases", label: "Use cases" },
+  { href: "#conversations", label: "In action" },
   { href: "#ai", label: "AI" },
   { href: "#privacy", label: "Privacy" },
 ];
