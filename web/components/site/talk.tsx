@@ -167,15 +167,15 @@ function TapRipples({ reduced }: { reduced: boolean }) {
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="absolute h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink/70"
+          className="absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] border-white shadow-[0_0_0_1.5px_rgba(24,24,27,0.35),0_0_14px_rgba(255,255,255,0.6)]"
           initial={{ scale: 0.3, opacity: 0 }}
-          animate={reduced ? { scale: 1, opacity: 0.4 } : { scale: [0.3, 1.4], opacity: [0.9, 0] }}
+          animate={reduced ? { scale: 1, opacity: 0.6 } : { scale: [0.3, 1.5], opacity: [1, 0] }}
           transition={{ duration: 0.6, delay: 0.25 + i * 0.45, ease: "easeOut" }}
         />
       ))}
       {/* fingertip */}
       <motion.span
-        className="absolute h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink/15 ring-2 ring-ink/30"
+        className="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 ring-2 ring-white shadow-[0_2px_10px_rgba(24,24,27,0.35)]"
         initial={{ scale: 1.2, opacity: 0 }}
         animate={reduced ? { opacity: 0.5 } : { scale: [1.2, 0.9, 1.2, 0.9, 1.2, 0.9, 1.2], opacity: [0, 0.8, 0.5, 0.8, 0.5, 0.8, 0] }}
         transition={{ duration: 1.8, delay: 0.1, times: [0, 0.14, 0.3, 0.42, 0.58, 0.7, 1] }}
@@ -237,19 +237,19 @@ function SleepRing({ reduced }: { reduced: boolean }) {
       width="72"
       height="72"
       viewBox="0 0 72 72"
-      className="absolute -translate-x-1/2 -translate-y-1/2 -rotate-90"
+      className="absolute -translate-x-1/2 -translate-y-1/2 -rotate-90 drop-shadow-[0_0_3px_rgba(24,24,27,0.55)]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <circle cx="36" cy="36" r={r} fill="none" stroke="rgba(24,24,27,0.12)" strokeWidth="3" />
+      <circle cx="36" cy="36" r={r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="3.5" />
       <motion.circle
         cx="36"
         cy="36"
         r={r}
         fill="none"
-        stroke="#18181b"
-        strokeWidth="3"
+        stroke="#ffffff"
+        strokeWidth="3.5"
         strokeLinecap="round"
         strokeDasharray={c}
         initial={{ strokeDashoffset: 0 }}
