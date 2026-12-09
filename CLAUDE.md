@@ -61,6 +61,9 @@ A nudge may only use signals the band/phone actually know with zero user effort.
 
 The OG nudge examples pass: package at the office = "in the area" + AI memory; vacation burger = area + taste memory. "Leaving the house" or "you're stuck on a task" nudges fail and are out.
 
+## 3c. How you talk to it (founder decision, 2026-12-09)
+No button. **Triple-tap the LED** (only taps on the light count, so typing, clapping or desk bumps don't trigger it), then it listens **only to a voice right at the mic** (close-talk). No close voice within ~3 seconds = it goes back to sleep; nothing recorded or sent. Pause = triple-tap and say "pause". Site copy says "Listens only after three taps." Firmware must tune tap detection (motion sensor) and near-field voice detection on the prototype.
+
 ## 4. Honest constraints and risks
 - **Location:** iOS ~20 monitored geofence regions/app, needs "Always", not instant. Design for "in the area". Android ~100.
 - **Sleep accuracy:** wrist weaker than finger at wake detection; loose thin band hurts contact. Never claim to beat Whoop/Oura. Say "sleep and heart-rate insights."

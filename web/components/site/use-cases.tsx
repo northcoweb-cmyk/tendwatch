@@ -15,7 +15,7 @@ const GROUPS: { name: string; note: string; items: UseCase[] }[] = [
       {
         color: LED.agent,
         title: "Agent finished",
-        body: "Your research agent wraps up while you're in a meeting. One soft tap. Hold to talk: “Send it to Jordan.”",
+        body: "Your research agent wraps up while you're in a meeting. One soft tap. Three taps: “Send it to Jordan.”",
         knows: ["Your AI agents"],
       },
       {
@@ -33,8 +33,8 @@ const GROUPS: { name: string; note: string; items: UseCase[] }[] = [
       {
         color: LED.listening,
         title: "Catch a thought",
-        body: "Hold and say it. It lands in your AI's notes, not lost in a voice memo app.",
-        knows: ["Hold to talk"],
+        body: "Tap three times and say it. It lands in your AI's notes, not lost in a voice memo app.",
+        knows: ["Triple tap"],
       },
     ],
   },
@@ -63,7 +63,7 @@ const GROUPS: { name: string; note: string; items: UseCase[] }[] = [
       {
         color: LED.life,
         title: "Switch to Life",
-        body: "After work, Grok takes over from Claude. On a schedule you set, or with one press.",
+        body: "After work, Grok takes over from Claude. On a schedule you set, or just ask.",
         knows: ["Time"],
       },
     ],
@@ -93,7 +93,7 @@ const GROUPS: { name: string; note: string; items: UseCase[] }[] = [
       {
         color: "#3a3a3d",
         title: "Do not disturb",
-        body: "One press pauses everything: sensors, taps, all of it.",
+        body: "Tap three times and say “pause.” Sensors, taps, all of it.",
         knows: ["You"],
       },
     ],

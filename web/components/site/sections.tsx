@@ -35,7 +35,7 @@ function SectionHead({ kicker, title, note }: { kicker: string; title: React.Rea
 
 const PARTS = [
   { name: "LED lens", body: "One frosted light. Its color tells you what the tap means." },
-  { name: "Flex circuit board", body: "Bends with the band. Bluetooth, a motion sensor and the hold-to-talk microphone." },
+  { name: "Flex circuit board", body: "Bends with the band. Bluetooth, the motion sensor that reads your taps, and a close-talk microphone." },
   { name: "Battery", body: "A slim curved cell inside the thicker side of the band." },
   { name: "Haptic motor", body: "Taps you can feel and nobody else hears." },
   { name: "Sensor plate", body: "Heart-rate sensor against your wrist, plus magnetic charging contacts." },
@@ -124,7 +124,7 @@ export function WorksWith() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-[44ch] text-[16px] leading-relaxed text-muted">
-              Pick one for work and one for life. Hold to talk and it goes straight to the right one. No new
+              Pick one for work and one for life. Tap the light three times, talk, and it goes straight to the right one. No new
               assistant to learn.
             </p>
           </Reveal>
@@ -153,9 +153,9 @@ export function WorksWith() {
 
 export function PrivacyStrip() {
   const items = [
-    { icon: MicrophoneIcon, t: "Listens only while you hold it.", b: "No always-on recording. Nothing from the people around you." },
+    { icon: MicrophoneIcon, t: "Listens only after three taps.", b: "And only to a voice right at the mic. Nothing from the people around you." },
     { icon: CameraSlashIcon, t: "No camera.", b: "Context comes from signals, not footage." },
-    { icon: MapPinSimpleIcon, t: "Location off by default.", b: "Turn it on if you want it. One press pauses everything." },
+    { icon: MapPinSimpleIcon, t: "Location off by default.", b: "Turn it on if you want it. Say “pause” to stop everything." },
   ];
   return (
     <section id="privacy" className="bg-white">

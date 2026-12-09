@@ -369,7 +369,7 @@ function Notification({ step, scenario, isLatest }: { step: Step; scenario: Scen
       body = step.text;
       break;
     case "you":
-      title = "You, hold to talk";
+      title = "You, after three taps";
       body = (
         <>
           {isLatest ? <Waveform /> : null}

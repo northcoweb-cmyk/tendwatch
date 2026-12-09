@@ -9,7 +9,7 @@ export const LED = {
   leave: "#e0705a", // coral: time to leave
   nearby: "#e3a13f", // amber: an errand near where you are
   message: "#d77aa8", // pink: a message from someone you picked
-  listening: "#eef1f5", // white: hold-to-talk is listening
+  listening: "#eef1f5", // white: listening after a triple tap
   move: "#4fc2cf", // cyan: you've been still a long time
   life: "#6f8fd6", // blue: Life mode
   winddown: "#9b85d9", // violet: wind down for sleep

@@ -14,7 +14,7 @@ const MOMENTS = [
     label: "Agent done",
     color: LED.agent,
     title: "One soft tap. Green.",
-    body: "The booking your agent was working on is ready. Hold to talk: “Confirm it.”",
+    body: "The booking your agent was working on is ready. Tap the light three times: “Confirm it.”",
   },
   {
     label: "Meeting soon",
@@ -43,8 +43,8 @@ const MOMENTS = [
   {
     label: "Listening",
     color: LED.listening,
-    title: "Hold it. White.",
-    body: "The light stays white while you talk, and goes dark the moment you let go.",
+    title: "Tap, tap, tap. White.",
+    body: "The light stays white while you talk up close, and goes dark if it doesn't hear you right at the mic.",
   },
   {
     label: "Life mode",
@@ -61,8 +61,8 @@ const MOMENTS = [
   {
     label: "Paused",
     color: LED.off,
-    title: "One press. Quiet.",
-    body: "Sensors, taps, all of it pauses until you say so.",
+    title: "“Pause.” Quiet.",
+    body: "Tap three times and say “pause.” Sensors, taps, all of it stops until you say so.",
   },
 ];
 

@@ -47,7 +47,7 @@ export interface ProductData {
 const SHARED_FEATURES: PlannedFeature[] = [
   { label: 'Haptic taps', detail: 'Distinct patterns, felt not heard', icon: VibrateIcon },
   { label: 'One LED, no screen', detail: 'Color shows mode and status at a glance', icon: CircleIcon },
-  { label: 'Hold to talk', detail: 'Listens only while you hold it', icon: MicrophoneIcon },
+  { label: 'Tap to talk', detail: 'Three taps on the light, then speak up close', icon: MicrophoneIcon },
   { label: 'Heart rate and sleep', detail: 'Context for your AI, not a medical device', icon: HeartbeatIcon },
 ];
 
