@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ProductImage } from "@/components/site/product-image";
+import { LED } from "@/lib/led";
 
 /**
  * Sticky scroll section: the LED changes color as each moment
@@ -11,25 +12,55 @@ import { ProductImage } from "@/components/site/product-image";
 const MOMENTS = [
   {
     label: "Agent done",
-    color: "#3cc49a",
+    color: LED.agent,
     title: "One soft tap. Green.",
     body: "The booking your agent was working on is ready. Hold to talk: “Confirm it.”",
   },
   {
+    label: "Meeting soon",
+    color: LED.meeting,
+    title: "Two taps. Yellow.",
+    body: "Your 2:00 starts in ten minutes. No screen to check, no notification to clear.",
+  },
+  {
+    label: "Time to leave",
+    color: LED.leave,
+    title: "Three quick taps. Coral.",
+    body: "Traffic is building on the way to dinner. Leave now and you're on time.",
+  },
+  {
     label: "Something nearby",
-    color: "#e3a13f",
+    color: LED.nearby,
     title: "Two short taps. Amber.",
-    body: "You're back near the office. Your AI saw the delivery email: the package is at the front desk.",
+    body: "You're near the office and your AI saw the delivery email. The package is at the front desk.",
+  },
+  {
+    label: "A message that matters",
+    color: LED.message,
+    title: "A long, soft tap. Pink.",
+    body: "Only the people you picked get through. Everyone else waits until you look.",
+  },
+  {
+    label: "Listening",
+    color: LED.listening,
+    title: "Hold it. White.",
+    body: "The light stays white while you talk, and goes dark the moment you let go.",
   },
   {
     label: "Life mode",
-    color: "#6f8fd6",
+    color: LED.life,
     title: "Work's over. Blue.",
     body: "Switch to Life and a different AI takes over. Claude for work, Grok for everything after.",
   },
   {
+    label: "Wind down",
+    color: LED.winddown,
+    title: "One slow pulse. Violet.",
+    body: "It's close to your usual bedtime and tomorrow starts early.",
+  },
+  {
     label: "Paused",
-    color: "off" as const,
+    color: LED.off,
     title: "One press. Quiet.",
     body: "Sensors, taps, all of it pauses until you say so.",
   },
@@ -38,17 +69,30 @@ const MOMENTS = [
 export function LedStory() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
+  // Measure the section live on each scroll, so layout changes above it can't skew the mapping
+  useMotionValueEvent(scrollY, "change", () => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const v = -r.top / Math.max(r.height - window.innerHeight, 1);
     const i = Math.min(MOMENTS.length - 1, Math.max(0, Math.floor(v * MOMENTS.length)));
-    setActive(i);
+    setActive((prev) => (prev === i ? prev : i));
   });
 
   const m = MOMENTS[active];
 
+  // Clicking a chip scrolls to that moment
+  function goTo(i: number) {
+    const el = ref.current;
+    if (!el) return;
+    const range = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: el.offsetTop + range * ((i + 0.5) / MOMENTS.length), behavior: "smooth" });
+  }
+
   return (
-    <section id="taps" ref={ref} className="relative bg-white" style={{ height: `${MOMENTS.length * 90 + 40}vh` }}>
+    <section id="taps" ref={ref} className="relative bg-white" style={{ height: `${MOMENTS.length * 55 + 60}vh` }}>
       <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] items-center overflow-hidden">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-16">
           <div className="order-2 md:order-1">
@@ -71,17 +115,21 @@ export function LedStory() {
 
             <ol className="mt-10 flex flex-wrap gap-2">
               {MOMENTS.map((x, i) => (
-                <li
-                  key={x.label}
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors duration-500 ${
-                    i === active ? "bg-ink text-white" : "bg-tile text-muted"
-                  }`}
-                >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ background: x.color === "off" ? "#a1a1a6" : x.color }}
-                  />
-                  {x.label}
+                <li key={x.label}>
+                  <button
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-current={i === active}
+                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors duration-500 active:scale-[0.98] ${
+                      i === active ? "bg-ink text-white" : "bg-tile text-muted hover:text-ink"
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full ring-1 ring-black/10"
+                      style={{ background: x.color === "off" ? "#a1a1a6" : x.color }}
+                    />
+                    {x.label}
+                  </button>
                 </li>
               ))}
             </ol>

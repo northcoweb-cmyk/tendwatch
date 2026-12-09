@@ -4,6 +4,7 @@ import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
 import { LedStory } from "@/components/site/led-story";
 import { Spin } from "@/components/site/spin";
+import { UseCases } from "@/components/site/use-cases";
 import { Breakdown, FinalCta, Footer, PrivacyStrip, WorksWith } from "@/components/site/sections";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         </section>
         <Breakdown />
         <LedStory />
+        <UseCases />
         <WorksWith />
         <PrivacyStrip />
         <FinalCta />
