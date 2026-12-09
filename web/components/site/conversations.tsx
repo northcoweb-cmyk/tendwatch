@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { CheckCircleIcon, MicrophoneIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon } from "@phosphor-icons/react";
 import { LED } from "@/lib/led";
 
 /**
@@ -25,6 +25,8 @@ type Scenario = {
   ai: { name: string; logo: string };
   color: string;
   colorName: string;
+  /** Demo date shown on the lock screen */
+  date: string;
   steps: Step[];
 };
 
@@ -36,6 +38,7 @@ const CHATGPT = { name: "ChatGPT", logo: "/logos/chatgpt.svg" };
 const SCENARIOS: Scenario[] = [
   {
     id: "leave",
+    date: "Friday, March 13",
     title: "Running late for dinner",
     mode: "Life",
     ai: GROK,
@@ -52,6 +55,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "agent",
+    date: "Tuesday, March 10",
     title: "Your agent found a flight",
     mode: "Work",
     ai: CLAUDE,
@@ -68,6 +72,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "meeting",
+    date: "Wednesday, March 11",
     title: "Investor call in ten",
     mode: "Work",
     ai: CLAUDE,
@@ -84,6 +89,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "trip",
+    date: "Saturday, March 14",
     title: "Hungry on a trip",
     mode: "Life",
     ai: PERPLEXITY,
@@ -100,6 +106,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "sleep",
+    date: "Sunday, March 15",
     title: "Short on sleep",
     mode: "Life",
     ai: CHATGPT,
@@ -151,21 +158,21 @@ export function Conversations() {
   }
 
   return (
-    <section id="conversations" className="relative overflow-hidden bg-[#0d0d0f] text-white">
+    <section id="conversations" className="relative overflow-hidden bg-white text-ink">
       {/* Scenario-colored glow behind everything */}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        animate={{ background: `radial-gradient(60% 50% at 75% 45%, ${scenario.color}26, transparent 70%)` }}
+        animate={{ background: `radial-gradient(60% 50% at 75% 45%, ${scenario.color}14, transparent 70%)` }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16 md:py-36">
         {/* Left: scenario picker */}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">In real life</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">In real life</p>
           <h2 className="display mt-4 max-w-[12ch] text-4xl tracking-tighter md:text-6xl">Feel it. Ask. Done.</h2>
-          <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-white/55">
+          <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-muted">
             Five moments from a normal week. The band notices, taps you once, and the AI you already use does the rest.
           </p>
 
@@ -179,7 +186,7 @@ export function Conversations() {
                     onClick={() => pick(i)}
                     aria-pressed={isActive}
                     className={`relative w-full overflow-hidden rounded-2xl px-4 py-3.5 text-left transition-colors duration-300 active:scale-[0.99] ${
-                      isActive ? "bg-white/[0.07]" : "hover:bg-white/[0.04]"
+                      isActive ? "bg-tile" : "hover:bg-tile/60"
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -187,8 +194,8 @@ export function Conversations() {
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ background: s.color, boxShadow: isActive ? `0 0 12px 2px ${s.color}88` : "none" }}
                       />
-                      <span className={`text-[15px] ${isActive ? "text-white" : "text-white/55"}`}>{s.title}</span>
-                      <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                      <span className={`text-[15px] ${isActive ? "text-ink" : "text-muted"}`}>{s.title}</span>
+                      <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-muted/80">
                         {s.mode}
                       </span>
                     </span>
@@ -208,117 +215,179 @@ export function Conversations() {
           </ul>
         </div>
 
-        {/* Right: the conversation */}
-        <div ref={ref} className="relative min-h-[620px] rounded-[2.5rem] border border-white/10 bg-white/[0.03] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl md:p-8">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <div className="flex items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={scenario.ai.logo} alt="" className="h-5 w-5 rounded-[4px] bg-white p-[2px]" />
-              <span className="text-[14px] text-white/80">{scenario.ai.name}</span>
-            </div>
-            <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
-              {scenario.mode} mode
-            </span>
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.ol
-              key={scenario.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.2 } }}
-              className="mt-6 grid gap-4"
-            >
-              <AnimatePresence initial={false}>
-                {scenario.steps.slice(0, visible).map((step, i) => (
-                  <motion.li
-                    key={i}
-                    layout
-                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ type: "spring", stiffness: 140, damping: 20 }}
-                  >
-                    <StepView step={step} scenario={scenario} isLatest={!reduced && i === visible - 1} />
-                  </motion.li>
-                ))}
-              </AnimatePresence>
-            </motion.ol>
-          </AnimatePresence>
+        {/* Right: the phone */}
+        <div ref={ref} className="flex justify-center lg:justify-end">
+          <Phone scenario={scenario} steps={scenario.steps.slice(0, visible)} reduced={!!reduced} />
         </div>
       </div>
     </section>
   );
 }
 
-function StepView({ step, scenario, isLatest }: { step: Step; scenario: Scenario; isLatest: boolean }) {
+/** Lock-screen phone: status bar, island, big time and date, stacking notifications. */
+function Phone({ scenario, steps, reduced }: { scenario: Scenario; steps: Step[]; reduced: boolean }) {
+  const tap = steps.find((st): st is Extract<Step, { kind: "tap" }> => st.kind === "tap");
+  const lastKind = steps[steps.length - 1]?.kind;
+  const islandOpen = !reduced && lastKind === "tap";
+  const clock = (steps[0] as Extract<Step, { kind: "trigger" }>).time.replace(/\s?[AP]M$/, "");
+
+  // Every step except the tap becomes a notification; newest on top
+  const notes = steps
+    .map((st, i) => ({ st, i }))
+    .filter(({ st }) => st.kind !== "tap")
+    .reverse();
+
+  return (
+    <div className="relative w-full max-w-[380px]">
+      {/* Frame */}
+      <div className="relative rounded-[3.25rem] bg-[#111113] p-[11px] shadow-[0_40px_80px_-30px_rgba(24,24,27,0.45)] ring-1 ring-black/10">
+        <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2.6rem] bg-[#0c0c0e]">
+          {/* Wallpaper tinted by the scenario's LED color */}
+          <motion.div
+            aria-hidden
+            className="absolute inset-0"
+            animate={{
+              background: `radial-gradient(120% 70% at 20% 0%, ${scenario.color}66, transparent 60%), radial-gradient(90% 60% at 100% 100%, ${scenario.color}33, transparent 60%), linear-gradient(180deg, #17171a, #0c0c0e)`,
+            }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          />
+
+          {/* Status bar */}
+          <div className="relative z-10 flex items-center justify-between px-7 pt-4 text-[13px] font-semibold text-white">
+            <span>{clock}</span>
+            <span aria-hidden className="flex items-center gap-1.5">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.5" y="5" width="3" height="6" rx="1" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" /><rect x="13.5" y="0" width="3" height="11" rx="1" /></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity="0.5" /><rect x="2" y="2" width="15" height="8" rx="1.8" fill="currentColor" /><rect x="22.5" y="4" width="1.8" height="4" rx="0.9" fill="currentColor" opacity="0.5" /></svg>
+            </span>
+          </div>
+
+          {/* Island: expands with the LED when the band taps */}
+          <div className="absolute inset-x-0 top-2.5 z-20 flex justify-center">
+            <motion.div
+              layout
+              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              className="flex items-center overflow-hidden rounded-full bg-black text-white"
+              style={{ height: islandOpen ? 52 : 30, width: islandOpen ? 250 : 104 }}
+            >
+              {islandOpen && tap ? (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.15 }}
+                  className="flex w-full items-center gap-3 px-3"
+                >
+                  <span className="scale-[0.6]">
+                    <TapOrb color={scenario.color} taps={tap.taps} active />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-semibold">{tap.pattern}</span>
+                    <span className="block truncate text-[11px] text-white/60">{scenario.colorName} light on your wrist</span>
+                  </span>
+                </motion.div>
+              ) : (
+                <span className="ml-auto mr-3 h-2 w-2 rounded-full" style={{ background: scenario.color, boxShadow: `0 0 8px ${scenario.color}` }} />
+              )}
+            </motion.div>
+          </div>
+
+          {/* Date + big time */}
+          <div className="relative z-10 mt-9 text-center text-white">
+            <p className="text-[15px] font-medium text-white/80">{scenario.date}</p>
+            <p className="mt-0.5 text-[76px] font-semibold leading-none tracking-[-0.03em]">{clock}</p>
+          </div>
+
+          {/* Notifications */}
+          <div className="relative z-10 mt-6 px-3">
+            <AnimatePresence initial={false}>
+              {notes.map(({ st, i }, n) => (
+                <motion.div
+                  key={`${scenario.id}-${i}`}
+                  layout
+                  initial={{ opacity: 0, y: -24, scale: 0.94 }}
+                  animate={{ opacity: n > 3 ? 0 : 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                  className="mb-2"
+                >
+                  <Notification step={st} scenario={scenario} isLatest={!reduced && n === 0} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          {/* Bottom fade + home indicator */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#0c0c0e] to-transparent" />
+          <div aria-hidden className="absolute bottom-2.5 left-1/2 z-20 h-1 w-32 -translate-x-1/2 rounded-full bg-white/70" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AppIcon({ scenario, kind }: { scenario: Scenario; kind: Step["kind"] }) {
+  if (kind === "ai") {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={scenario.ai.logo} alt="" className="h-[38px] w-[38px] shrink-0 rounded-[10px] bg-white p-[7px]" />;
+  }
+  return (
+    <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[10px] bg-[#111113]">
+      <span className="h-2.5 w-2.5 rounded-full" style={{ background: scenario.color, boxShadow: `0 0 8px ${scenario.color}` }} />
+    </span>
+  );
+}
+
+function Notification({ step, scenario, isLatest }: { step: Step; scenario: Scenario; isLatest: boolean }) {
+  let app = "tend.";
+  let title = "";
+  let body: React.ReactNode = null;
+
   switch (step.kind) {
     case "trigger":
-      return (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
-            <span>{step.time}</span>
-            <span className="h-px w-4 bg-white/20" />
-            <span>The band notices</span>
-          </div>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/85">{step.text}</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {step.knows.map((k) => (
-              <span key={k} className="rounded-full bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">
-                {k}
-              </span>
-            ))}
-          </div>
-        </div>
-      );
-
-    case "tap":
-      return (
-        <div className="flex items-center gap-5 py-2 pl-1">
-          <TapOrb color={scenario.color} taps={step.taps} active={isLatest} />
-          <div>
-            <p className="text-[17px] font-semibold tracking-tight">{step.pattern}</p>
-            <p className="text-[13px] text-white/50">{scenario.colorName} light on your wrist</p>
-          </div>
-        </div>
-      );
-
+      title = "Noticed";
+      body = step.text;
+      break;
     case "you":
-      return (
-        <div className="flex justify-end">
-          <div className="max-w-[82%]">
-            <p className="mb-1.5 flex items-center justify-end gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
-              <MicrophoneIcon size={12} weight="bold" /> Hold to talk
-            </p>
-            <div className="rounded-2xl rounded-br-md bg-white px-4 py-3 text-[15px] text-[#18181b]">
-              {isLatest ? <Waveform /> : null}
-              {step.text}
-            </div>
-          </div>
-        </div>
+      title = "You, hold to talk";
+      body = (
+        <>
+          {isLatest ? <Waveform /> : null}
+          {"“"}
+          {step.text}
+          {"”"}
+        </>
       );
-
+      break;
     case "ai":
-      return (
-        <div className="flex gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={scenario.ai.logo} alt="" className="mt-1 h-7 w-7 shrink-0 rounded-lg bg-white p-1" />
-          <div className="max-w-[85%] rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.06] px-4 py-3 text-[15px] leading-relaxed text-white/90">
-            <Typed text={step.text} animate={isLatest} />
-          </div>
-        </div>
-      );
-
+      app = scenario.ai.name;
+      title = isLatest ? "Working on it" : "Reply";
+      body = <Typed text={step.text} animate={isLatest} />;
+      break;
     case "done":
-      return (
-        <div
-          className="flex items-center gap-2.5 rounded-2xl px-4 py-3 text-[14px]"
-          style={{ background: `${scenario.color}1f`, color: scenario.color }}
-        >
-          <CheckCircleIcon size={18} weight="fill" />
-          <span className="text-white/90">{step.text}</span>
-        </div>
+      title = "Done";
+      body = (
+        <span className="flex items-start gap-1.5">
+          <CheckCircleIcon size={15} weight="fill" className="mt-[2px] shrink-0" style={{ color: scenario.color }} />
+          {step.text}
+        </span>
       );
+      break;
+    default:
+      return null;
   }
+
+  return (
+    <div className="flex gap-2.5 rounded-[22px] bg-white/80 p-3 text-[#18181b] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl">
+      <AppIcon scenario={scenario} kind={step.kind} />
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="truncate text-[13px] font-semibold">{title}</p>
+          <p className="shrink-0 text-[11px] text-[#18181b]/50">now</p>
+        </div>
+        <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#18181b]/45">{app}</p>
+        <div className="mt-0.5 text-[13px] leading-snug text-[#18181b]/85">{body}</div>
+      </div>
+    </div>
+  );
 }
 
 /** The LED: a glowing dot that pulses once per tap in the pattern. */
@@ -372,7 +441,7 @@ function Typed({ text, animate }: { text: string; animate: boolean }) {
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
-            className="h-1.5 w-1.5 rounded-full bg-white/60"
+            className="h-1.5 w-1.5 rounded-full bg-ink/40"
             animate={{ opacity: [0.3, 1, 0.3] }}
             transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
           />
